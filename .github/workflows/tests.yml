@@ -1,3 +1,4 @@
+
 name: Repository Validation
 
 on:
@@ -40,28 +41,18 @@ jobs:
             "LICENSE-SUMMARY.md"
           )
 
-          $failed = $false
-
           foreach ($file in $requiredFiles) {
             if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              Write-Error "Missing required file: $file"
-              $failed = $true
-              continue
+              throw "Missing required file: $file"
             }
 
             $item = Get-Item -LiteralPath $file
 
             if ($item.Length -eq 0) {
-              Write-Error "File is empty: $file"
-              $failed = $true
+              throw "File is empty: $file"
             }
-            else {
-              Write-Host "PASS: $file ($($item.Length) bytes)"
-            }
-          }
 
-          if ($failed) {
-            exit 1
+            Write-Host "PASS: $file ($($item.Length) bytes)"
           }
 
       - name: Extract and validate embedded application
@@ -71,90 +62,87 @@ jobs:
 
           $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
 
-$lines = [IO.File]::ReadAllLines(
-    (Resolve-Path -LiteralPath $launcher).Path
-)
+          $lines = [IO.File]::ReadAllLines(
+            (Resolve-Path -LiteralPath $launcher).Path
+          )
 
-$payload = @(
-    foreach ($line in $lines) {
-        if ($line.StartsWith(
-            "::B64:",
-            [StringComparison]::Ordinal
-        )) {
-            $line.Substring(6)
-        }
-    }
-)
+          $payload = @(
+            foreach ($line in $lines) {
+              if ($line.StartsWith("::B64:", [StringComparison]::Ordinal)) {
+                $line.Substring(6)
+              }
+            }
+          )
 
-if ($payload.Count -eq 0) {
-    throw "No embedded Base64 archive lines were found."
-}
+          if ($payload.Count -eq 0) {
+            throw "No embedded Base64 archive lines were found."
+          }
 
-$encoded = $payload -join ""
+          $encoded = $payload -join ""
 
-try {
-    $bytes = [Convert]::FromBase64String($encoded)
-}
-catch {
-    throw "Embedded archive contains invalid Base64 data."
-}
+          try {
+            $bytes = [Convert]::FromBase64String($encoded)
+          }
+          catch {
+            throw "Embedded archive contains invalid Base64 data."
+          }
 
-if ($bytes.Length -lt 10000) {
-    throw "Embedded archive is unexpectedly small."
-}
+          if ($bytes.Length -lt 10000) {
+            throw "Embedded archive is unexpectedly small."
+          }
 
-if ($bytes[0] -ne 0x50 -or $bytes[1] -ne 0x4B) {
-    throw "Decoded archive does not have a ZIP signature."
-}
+          if ($bytes[0] -ne 0x50 -or $bytes[1] -ne 0x4B) {
+            throw "Decoded archive does not have a ZIP signature."
+          }
 
-$temp = Join-Path $env:RUNNER_TEMP "dtr-validation"
-$zip = Join-Path $env:RUNNER_TEMP "dtr-validation.zip"
+          $temp = Join-Path $env:RUNNER_TEMP "dtr-validation"
+          $zip = Join-Path $env:RUNNER_TEMP "dtr-validation.zip"
 
-if (Test-Path $temp) {
-    Remove-Item $temp -Recurse -Force
-}
+          if (Test-Path $temp) {
+            Remove-Item $temp -Recurse -Force
+          }
 
-[IO.File]::WriteAllBytes($zip, $bytes)
+          [IO.File]::WriteAllBytes($zip, $bytes)
 
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$archive = [IO.Compression.ZipFile]::OpenRead($zip)
+          $archive = [IO.Compression.ZipFile]::OpenRead($zip)
 
-try {
-    if ($archive.Entries.Count -lt 1) {
-        throw "Embedded ZIP archive is empty."
-    }
-}
-finally {
-    $archive.Dispose()
-}
+          try {
+            if ($archive.Entries.Count -lt 1) {
+              throw "Embedded ZIP archive is empty."
+            }
+          }
+          finally {
+            $archive.Dispose()
+          }
 
-Expand-Archive `
-    -LiteralPath $zip `
-    -DestinationPath $temp `
-    -Force
+          Expand-Archive `
+            -LiteralPath $zip `
+            -DestinationPath $temp `
+            -Force
 
-$app = Join-Path $temp "data_removal_tracker"
+          $app = Join-Path $temp "data_removal_tracker"
 
-$requiredAppFiles = @(
-    "main.py",
-    "requirements.txt",
-    "backend/api.py",
-    "backend/db/models.py",
-    "scripts/self_test_adapters.py"
-)
+          $requiredAppFiles = @(
+            "main.py",
+            "requirements.txt",
+            "backend/api.py",
+            "backend/db/models.py",
+            "scripts/self_test_adapters.py"
+          )
 
-foreach ($file in $requiredAppFiles) {
-    $path = Join-Path $app $file
+          foreach ($file in $requiredAppFiles) {
+            $path = Join-Path $app $file
 
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-        throw "Embedded application is missing: $file"
-    }
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Embedded application is missing: $file"
+            }
 
-    Write-Host "PASS: $file"
-}
+            Write-Host "PASS: $file"
+          }
 
-"DTR_VALIDATION_APP=$app" >> $env:GITHUB_ENV
+          "DTR_VALIDATION_APP=$app" >> $env:GITHUB_ENV
 
       - name: Check Python source syntax
         shell: pwsh
@@ -166,7 +154,7 @@ foreach ($file in $requiredAppFiles) {
           }
 
           Write-Host "All embedded Python source files passed compilation."
-          
+
       - name: Install application dependencies
         shell: pwsh
         run: |
@@ -186,7 +174,6 @@ foreach ($file in $requiredAppFiles) {
           }
 
           Write-Host "Application self-tests passed."
-
 
       - name: Validate launcher size
         shell: pwsh
