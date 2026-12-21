@@ -1,4 +1,4 @@
-name: Automated Release
+<WritingBlock id="84219" variant="document">name: Automated Release
 
 on:
   push:
@@ -19,36 +19,37 @@ jobs:
     name: Build and Publish Release
     runs-on: windows-latest
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+steps:
 
-      - name: Verify Release Files
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
+- name: Checkout Repository
+uses: actions/checkout@v4
+
+- name: Verify Release Files
+shell: pwsh
+run: |
+$ErrorActionPreference = "Stop"
 
           $launcher = "DataRemovalTracker-SelfContained.bat"
 
-          if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
+if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
             throw "Required launcher file was not found: $launcher"
           }
 
           $file = Get-Item -LiteralPath $launcher
 
-          if ($file.Length -le 0) {
+if ($file.Length -le 0) {
             throw "The launcher file is empty."
           }
 
-          Write-Host "Launcher verified."
+Write-Host "Launcher verified."
           Write-Host "File size: $($file.Length) bytes"
 
-      - name: Prepare Release Package
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
+- name: Prepare Release Package
+shell: pwsh
+run: |
+$ErrorActionPreference = "Stop"
 
-          $version = if ("${{ github.ref_type }}" -eq "tag") {
+$version = if ("${{ github.ref_type }}" -eq "tag") {
             "${{ github.ref_name }}"
           } else {
             "manual-${{ github.run_number }}"
@@ -58,45 +59,55 @@ jobs:
 
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
 
-          Copy-Item `
+Copy-Item `
             -LiteralPath "DataRemovalTracker-SelfContained.bat" `
             -Destination "release/DataRemovalTracker-SelfContained.bat"
 
-          Compress-Archive `
+Compress-Archive `
             -Path "release/DataRemovalTracker-SelfContained.bat" `
             -DestinationPath "$package.zip" `
             -CompressionLevel Optimal
 
-          $zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
+$zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
           $batHash = (Get-FileHash "release/DataRemovalTracker-SelfContained.bat" -Algorithm SHA256).Hash
 
-          @(
+@(
             "$zipHash  $package.zip"
             "$batHash  DataRemovalTracker-SelfContained.bat"
           ) | Set-Content -Path "SHA256SUMS.txt" -Encoding ascii
 
           Write-Host "Release package prepared: $package.zip"
 
-      - name: Publish GitHub Release
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
+- name: Upload Manual Release Artifact
+if: github.ref_type != 'tag'
+uses: actions/upload-artifact@v4
+with:
+name: CurrentDataRemovalFile-manual-$
+path: |
+CurrentDataRemovalFile-manual-$.zip
+SHA256SUMS.txt
+release/DataRemovalTracker-SelfContained.bat
+if-no-files-found: error
+retention-days: 30
 
-          $version = "${{ github.ref_name }}"
-          $package = "CurrentDataRemovalFile-$version"
+- name: Publish GitHub Release
+if: github.ref_type == 'tag'
+env:
+GH_TOKEN: $
+shell: pwsh
+run: |
+$ErrorActionPreference = "Stop"
 
-          gh release create $version `
-            "$package.zip" `
-            "release/DataRemovalTracker-SelfContained.bat" `
-            "SHA256SUMS.txt" `
-            --title "CurrentDataRemovalFile $version" `
-            --generate-notes
+$version = "$"
+$package = "CurrentDataRemovalFile-$version"
 
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
+gh release create $version             "$package.zip"
+"release/DataRemovalTracker-SelfContained.bat"             "SHA256SUMS.txt"
+--title "CurrentDataRemovalFile $version" `
+--generate-notes
 
-          Write-Host "Release published successfully."
+if ($LASTEXITCODE -ne 0) {
+throw "GitHub Release creation failed."
+}
+
+Write-Host "Release published successfully."</WritingBlock>
