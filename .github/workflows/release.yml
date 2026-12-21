@@ -17,23 +17,50 @@ jobs:
   release:
     name: Build and Publish Release
     runs-on: windows-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
 
-      - name: Verify Release Files
+      - name: Verify V3 Launcher and Embedded Application
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
-            throw "Required launcher file was not found: $launcher"
+            throw "Required V3 launcher was not found."
           }
-          if ((Get-Item -LiteralPath $launcher).Length -le 0) {
-            throw "The launcher file is empty."
+          $lines = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $launcher).Path)
+          $payload = @(
+            foreach ($line in $lines) {
+              if ($line.StartsWith("::B64:", [StringComparison]::Ordinal)) { $line.Substring(6) }
+            }
+          )
+          if ($payload.Count -eq 0) { throw "No embedded archive data was found." }
+          try { $bytes = [Convert]::FromBase64String(($payload -join "")) }
+          catch { throw "Embedded archive contains invalid Base64 data." }
+          if ($bytes.Length -lt 10000 -or $bytes[0] -ne 0x50 -or $bytes[1] -ne 0x4B) {
+            throw "Embedded archive failed ZIP signature validation."
           }
-          Write-Host "Launcher verified."
+          $zip = Join-Path $env:RUNNER_TEMP "dtr-release-validation.zip"
+          [IO.File]::WriteAllBytes($zip, $bytes)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+          try {
+            $entries = @($archive.Entries | ForEach-Object { $_.FullName })
+            foreach ($required in @(
+              "data_removal_tracker/main.py",
+              "data_removal_tracker/requirements.txt",
+              "data_removal_tracker/backend/api.py",
+              "data_removal_tracker/backend/db/models.py",
+              "data_removal_tracker/scripts/self_test_adapters.py"
+            )) {
+              if ($required -notin $entries) { throw "Embedded application is missing: $required" }
+            }
+          }
+          finally { $archive.Dispose() }
+          Write-Host "V3 launcher and embedded application validated."
 
       - name: Prepare Release Package
         shell: pwsh
@@ -48,8 +75,8 @@ jobs:
           $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
           $releaseLauncher = "release/DataRemovalTracker-SelfContained.bat"
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
-          Copy-Item -LiteralPath $launcher -Destination $releaseLauncher
-          Compress-Archive -LiteralPath $releaseLauncher -DestinationPath "$package.zip" -CompressionLevel Optimal
+          Copy-Item -LiteralPath $launcher -Destination $releaseLauncher -Force
+          Compress-Archive -LiteralPath $releaseLauncher -DestinationPath "$package.zip" -CompressionLevel Optimal -Force
           $zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
           $batHash = (Get-FileHash $releaseLauncher -Algorithm SHA256).Hash
           @(
@@ -83,6 +110,4 @@ jobs:
             "SHA256SUMS.txt" `
             --title "CurrentDataRemovalFile $version" `
             --generate-notes
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed." }

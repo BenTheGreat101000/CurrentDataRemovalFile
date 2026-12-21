@@ -59,3 +59,8 @@ desktop.ini
 # Build output
 release-output/
 test-output/
+
+# Generated GitHub release artifacts
+/CurrentDataRemovalFile-*.zip
+/SHA256SUMS.txt
+/release/

@@ -1,56 +1,39 @@
 # Support
 
-This document explains how to get help with Data Removal Tracker.
+This document explains how to request help with CurrentDataRemovalFile.
 
 ## Before requesting support
 
-1. Read README.md.
-2. Check the troubleshooting information.
-3. Make sure you are using the latest available project version.
+1. Read [README.md](README.md).
+2. Review its troubleshooting and installation information.
+3. Confirm which launcher version you are using.
 4. Check existing GitHub issues for similar problems.
+5. Run available launcher diagnostics when appropriate.
 
 ## Reporting a problem
 
-Open a GitHub issue using the appropriate template.
+Open an issue using the appropriate repository template. Include a description, expected behavior, actual behavior, Windows version, launcher or application version, relevant error messages, and steps to reproduce the issue.
 
-Include:
+## Protect private information
 
-- A description of the problem.
-- What you expected to happen.
-- What actually happened.
-- Your Windows version.
-- The application version, if known.
-- Relevant error messages.
-- Steps to reproduce the issue.
+Before sharing logs, screenshots, or diagnostic output, remove passwords, API keys, authentication tokens, personal information, private file paths, private application data, and database contents.
 
-## Launcher problems
-
-If the launcher provides diagnostic or log options, use them to investigate the issue.
-
-Before sharing logs, remove:
-
-- Personal information.
-- Passwords.
-- Authentication tokens.
-- Private file paths.
-- Sensitive application data.
+Do not upload a complete application data directory or backup.
 
 ## Installation problems
 
-Check that:
+Check that Windows is supported, Python 3 is available, internet access is available when dependencies must be installed, required files have not been removed or quarantined, and the application can access its installation and data directories.
 
-- Windows is supported.
-- Required software is available.
-- Internet access is available when dependencies need to be installed.
-- Security software has not blocked required files.
-- The application has permission to access its installation and data directories.
+## Launcher and dashboard problems
+
+Use the launcher's available diagnostics and log options. The documented local dashboard is `http://127.0.0.1:8765`.
+
+A failed dashboard connection does not by itself identify the cause. Check launcher output and application logs.
 
 ## Security problems
 
-Do not report security vulnerabilities through public issues.
-
-Follow the private reporting instructions in SECURITY.md.
+Do not post vulnerabilities in public issues. Follow [SECURITY.md](SECURITY.md).
 
 ## Response expectations
 
-Support is provided on a reasonable-effort basis. No response time or resolution time is guaranteed.
+Support is provided on a reasonable-effort basis. No response or resolution time is guaranteed.

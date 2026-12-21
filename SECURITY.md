@@ -1,68 +1,37 @@
 # Security Policy
 
-## CurrentDataRemovalFile Security Policy
+## Supported versions
 
-**Project:** CurrentDataRemovalFile  
-**Maintainer:** BenTheGreat101000  
-**Security Contact:** Repository maintainer through GitHub  
-**Supported Platform:** Windows
+The V3 launcher is the current primary distribution line. V1 and V2 are retained for historical reference and may not receive future fixes or security updates.
 
-### 1. Supported Versions
+## Reporting a vulnerability
 
-Security updates and vulnerability assessments are primarily directed toward the latest officially published version of CurrentDataRemovalFile.
+Please report security vulnerabilities privately rather than through public issues.
 
-Older releases may no longer receive security fixes, compatibility updates, or maintenance.
+Use the repository's GitHub Security tab and private vulnerability reporting when available:
 
-Users are encouraged to obtain the latest official release whenever possible.
+<https://github.com/BenTheGreat101000/CurrentDataRemovalFile/security>
 
-### 2. Reporting a Vulnerability
+Do not publish exploit details or sensitive user information in a public issue.
 
-If you discover a potential security vulnerability, weakness, or security-related defect, please report it responsibly.
+## Helpful report information
 
-Reports should include, where possible:
+A useful report may include a concise description, affected version, component, security impact, safe reproduction information, and suggested remediation.
 
-- A clear description of the vulnerability.
-- The affected application version.
-- The relevant component or file.
-- Steps necessary to reproduce the issue.
-- The potential security impact.
-- Any suggested remediation.
+Do not include passwords, API keys, session cookies, authentication tokens, private database contents, or unrelated personal information.
 
-### 3. Responsible Disclosure
+## Security considerations
 
-Please do not publicly disclose unpatched vulnerabilities before the maintainer has had a reasonable opportunity to investigate.
+CurrentDataRemovalFile distributes a Windows launcher containing an embedded application archive. Users should consider the security implications of executing downloaded batch files, installing Python packages, using browser automation, interacting with third-party services, maintaining local databases, sharing logs, and restoring backups.
 
-If GitHub private vulnerability reporting is enabled, use the repository's Security tab to submit a confidential report.
+A local dashboard address does not prove that every application operation is offline.
 
-Otherwise, contact the maintainer privately through an available GitHub contact method. Avoid including sensitive personal information in public issues.
+## Release integrity
 
-### 4. Security Considerations
+Official release packages may include SHA-256 checksums. A checksum can help determine whether a downloaded file matches the published file. It does not independently prove that the original file is trustworthy or free of vulnerabilities.
 
-CurrentDataRemovalFile includes a Windows batch launcher and an embedded application distribution.
+Obtain distributions from the official repository or its Releases page.
 
-Users should exercise appropriate caution when:
+## Response and remediation
 
-- Downloading modified or unofficial distributions.
-- Executing batch files obtained from untrusted sources.
-- Installing Python dependencies.
-- Using external websites, APIs, or integrations.
-- Handling personal information or locally stored application data.
-- Creating, moving, or restoring backups.
-
-Users should independently verify the authenticity and integrity of downloaded releases.
-
-### 5. Security Responsibilities
-
-The maintainer will make reasonable efforts to investigate reported vulnerabilities and address confirmed defects.
-
-However, no guarantee is made that the Software is completely free of vulnerabilities, security defects, or operational risks.
-
-Users remain responsible for maintaining appropriate security practices on their own systems.
-
-### 6. Updates
-
-Security-related improvements may be incorporated into future releases.
-
-Users should periodically check the repository's Releases section for updates.
-
-## End of Security Policy
+The maintainer will make reasonable efforts to investigate reports and address confirmed issues. No guaranteed response time, remediation time, or vulnerability-free status is promised.

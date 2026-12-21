@@ -35,5 +35,8 @@ jobs:
             CONTRIBUTING.md
             SUPPORT.md
             ARCHITECTURE.md
+            CODE_OF_CONDUCT.md
+            ROADMAP.md
+            RELEASING.md
             LICENSE-SUMMARY.md
           fail: true

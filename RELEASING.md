@@ -1,0 +1,53 @@
+# Releasing
+
+This guide describes the repository's GitHub Actions release process.
+
+## Before a release
+
+1. Confirm the intended launcher exists under `versions/`.
+2. Confirm the embedded ZIP archive is valid.
+3. Update `CHANGELOG.md`.
+4. Update documentation when behavior or requirements have changed.
+5. Review changed files and confirm no private data is included.
+6. Push the intended commit to `main`.
+7. Confirm Repository Validation, Markdown Lint, Documentation Link Check, and CodeQL pass.
+
+The release workflow checks the V3 launcher and required embedded application files before packaging.
+
+## Official tagged release
+
+The release workflow runs automatically for tags matching `v*`.
+
+For a V3.0.0 release, review the exact commit, then create and push the tag:
+
+```powershell
+$tag = 'v3.0.0'
+git tag -a $tag -m 'CurrentDataRemovalFile V3.0.0'
+git push origin $tag
+```
+
+Only create the tag after confirming that the commit is ready for release.
+
+The workflow packages the launcher, generates SHA-256 checksums, and publishes a GitHub Release.
+
+## Manual workflow run
+
+A manual run prepares a downloadable workflow artifact. It does not create an official GitHub Release.
+
+## Verify checksums
+
+After downloading a release file, compare its SHA-256 hash with the matching entry in `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash .\DataRemovalTracker-SelfContained.bat -Algorithm SHA256
+```
+
+The hashes must match exactly.
+
+## Release safety
+
+- Do not publish private application data.
+- Do not include credentials or tokens.
+- Do not overwrite historical launcher versions unintentionally.
+- Do not publish a release before CI checks have completed.
+- Do not describe untested runtime behavior as verified.

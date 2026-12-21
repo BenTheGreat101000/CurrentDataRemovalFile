@@ -37,6 +37,10 @@ jobs:
             "CONTRIBUTING.md",
             "SUPPORT.md",
             "ARCHITECTURE.md",
+            "CODE_OF_CONDUCT.md",
+            "ROADMAP.md",
+            "RELEASING.md",
+            "CITATION.cff",
             "LICENSE",
             "LICENSE-SUMMARY.md"
           )
@@ -55,6 +59,26 @@ jobs:
             Write-Host "PASS: $file ($($item.Length) bytes)"
           }
 
+      - name: Validate documentation and citation metadata
+        shell: pwsh
+        run: |
+          $readme = Get-Content -Raw README.md
+          $changelog = Get-Content -Raw CHANGELOG.md
+          $architecture = Get-Content -Raw ARCHITECTURE.md
+          $citation = Get-Content -Raw CITATION.cff
+          if ($readme -notmatch 'V3\.0 DataRemovalTracker-SelfContained\.bat') {
+            throw "README does not identify the current V3 launcher."
+          }
+          if ($changelog -notmatch '(?m)^## \[3\.0\.0\]') {
+            throw "Changelog is missing the V3.0.0 entry."
+          }
+          if ($architecture -notmatch 'versions/V3\.0 DataRemovalTracker-SelfContained\.bat') {
+            throw "Architecture documentation does not identify the current launcher."
+          }
+          if ($citation -notmatch 'version: "3\.0\.0"') {
+            throw "Citation metadata version does not match V3.0.0."
+          }
+          Write-Host "Documentation and citation metadata validated."
       - name: Extract and validate embedded application
         shell: pwsh
         run: |

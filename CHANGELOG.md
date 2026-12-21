@@ -1,5 +1,18 @@
 # Changelog
 
+All notable project changes are recorded here. This changelog distinguishes repository maintenance from changes to the application embedded in a launcher.
+
+## [Unreleased]
+
+### Added
+- Repository citation metadata and contribution standards.
+- Release and development documentation.
+- Expanded repository validation.
+
+### Changed
+- Improved architecture, security, and support documentation.
+- Strengthened release archive verification.
+
 ## [3.0.0] - 2026-12-21
 
 ### Added
@@ -7,30 +20,12 @@
 - Redesigned V3 console menu and clearer application status.
 - Built-in diagnostics for application files, Python setup, and local health.
 - System information screen.
-- V3 self-contained launcher release.
+- V3 self-contained launcher distribution.
 
 ### Preserved
 - Embedded application archive.
 - Existing local installation and data locations.
 - V1 and V2 historical launcher files.
-
-All notable changes to Data Removal Tracker are documented here.
-
-This project uses a changelog to record improvements, bug fixes, and important changes.
-
-## [Unreleased]
-
-### Added
-- Repository documentation improvements.
-- GitHub issue templates.
-- Automated repository validation.
-- Release packaging automation.
-
-### Changed
-- Improved project maintenance structure.
-
-### Fixed
-- No fixes recorded yet.
 
 ## [1.0.0]
 
@@ -41,4 +36,4 @@ This project uses a changelog to record improvements, bug fixes, and important c
 - Launcher diagnostics and maintenance options.
 - Local data backup functionality.
 
-> Historical release details should be updated to match the actual release history.
+Historical details should be updated only when verified against the corresponding version.

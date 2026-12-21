@@ -2,60 +2,58 @@
 
 ## Overview
 
-Data Removal Tracker is distributed through a self-contained Windows batch launcher.
+CurrentDataRemovalFile distributes Data Removal Tracker through self-contained Windows batch launchers.
 
-The repository's primary application distribution file is:
+The current primary launcher is `versions/V3.0 DataRemovalTracker-SelfContained.bat`. V1 and V2 remain available as historical versions.
 
-`DataRemovalTracker-SelfContained.bat`
+## Distribution model
 
-## Main components
+The launcher contains an embedded Base64-encoded ZIP archive. During installation, the launcher decodes and validates the archive, extracts application files into a staging directory, and installs or repairs the local application.
 
-### 1. Windows launcher
+The application payload is bundled inside the launcher. The repository is not required as an application download source during installation.
 
-The BAT file is the primary entry point.
+## Local installation
 
-It is responsible for starting the application's setup and launch processes.
+The documented default installation root is `%LOCALAPPDATA%\DataRemovalTracker\`.
 
-### 2. Application installation
+| Component | Default location |
+| --- | --- |
+| Application | `app\` |
+| Python environment | `.venv\` |
+| Launcher log | `launcher.log` |
 
-The launcher contains application distribution and installation logic.
+Application data is maintained separately from the repository. The launcher documents local backups under `%USERPROFILE%\Documents\DataRemovalTracker-Backups\`.
 
-The installed application is separate from the repository source file.
+Exact data files and database behavior depend on the embedded application implementation.
 
-### 3. Runtime environment
+## Runtime interface
 
-The application may use a local Python environment and installed dependencies.
+The documented dashboard address is `http://127.0.0.1:8765`.
 
-The launcher is responsible for the relevant setup and maintenance operations.
+The loopback address limits the interface to the local machine's loopback network interface. It does not prove that every underlying application operation is offline. The application may use external websites, integrations, browser automation, and package repositories.
 
-### 4. Local application interface
+## Repository responsibilities
 
-The application provides a local dashboard.
+The GitHub repository stores launcher distributions, documentation, licensing information, issue and pull request templates, dependency update configuration, automated testing, and release packaging workflows.
 
-The documented local address is:
+Updating repository documentation does not automatically modify the application archive embedded in a launcher.
 
-`http://127.0.0.1:8765`
+## Trust boundaries
 
-### 5. Local data
+Important trust boundaries include the downloaded launcher, embedded ZIP archive, Python package repositories, external websites and integrations, and local application data, logs, and backups.
 
-Application data and backups are stored locally according to the application's implementation.
+Verify official release checksums when available. Do not publish passwords, API keys, tokens, private paths, or sensitive application data in issues or logs.
 
-Do not assume that every file in the installation directory is safe to delete.
+## Validation
+
+The repository validation workflow checks the embedded archive, verifies required files, compiles Python source, installs dependencies, and runs included adapter self-tests. These checks do not fully reproduce every interactive Windows installation or launcher operation.
 
 ## Design principles
 
 - Preserve the self-contained launcher distribution.
-- Avoid unnecessary external runtime dependencies.
-- Keep application data separate from distributable source files.
-- Make installation and repair repeatable.
-- Provide useful diagnostics.
-- Avoid exposing sensitive information.
-- Maintain compatibility with supported Windows systems.
-
-## Repository structure
-
-The repository contains the main launcher, documentation, licensing information, and GitHub automation.
-
-## Implementation accuracy
-
-This document describes the intended high-level architecture. Exact internal modules, data formats, dependency versions, and network behavior should be documented only after inspecting the corresponding application source code.
+- Keep application data separate from repository files.
+- Preserve existing functionality during maintenance.
+- Validate embedded application contents before packaging.
+- Avoid unnecessary dependencies.
+- Keep documentation consistent with actual implementation.
+- Treat local data and backups as potentially sensitive.
