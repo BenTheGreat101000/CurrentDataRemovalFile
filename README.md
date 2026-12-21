@@ -63,7 +63,6 @@ The launcher attempts to locate Python using the Windows `py -3` command first, 
 
 A working internet connection may be required to install Python dependencies and the Playwright Chromium browser.
 
-
 ## Installation
 
 1. Open the `versions/` directory.
@@ -91,7 +90,6 @@ The Python virtual environment is maintained at:
 ```text
 %LOCALAPPDATA%\DataRemovalTracker\.venv\
 ```
-
 
 ## Data and Backups
 
@@ -121,7 +119,6 @@ The launcher uses a local dashboard address and maintains local application file
 Users should review the application's actual behavior, applicable provider privacy policies, and relevant data-handling practices before use.
 
 The existence of a local dashboard does not establish that every application operation is entirely offline.
-
 
 CurrentDataRemovalFile/
 │
