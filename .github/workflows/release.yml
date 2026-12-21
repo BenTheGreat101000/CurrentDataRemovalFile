@@ -21,13 +21,13 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Verify Release Files
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $launcher = "DataRemovalTracker-SelfContained.bat"
+          $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
 
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
             throw "Required launcher file was not found: $launcher"
@@ -58,33 +58,33 @@ jobs:
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
 
           Copy-Item `
-            -LiteralPath "DataRemovalTracker-SelfContained.bat" `
-            -Destination "release/DataRemovalTracker-SelfContained.bat"
+            -LiteralPath "versions/v2.0 DataRemovalTracker-SelfContained.bat" `
+            -Destination "release/versions/v2.0 DataRemovalTracker-SelfContained.bat"
 
           Compress-Archive `
-            -Path "release/DataRemovalTracker-SelfContained.bat" `
+            -Path "release/versions/v2.0 DataRemovalTracker-SelfContained.bat" `
             -DestinationPath "$package.zip" `
             -CompressionLevel Optimal
 
           $zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
-          $batHash = (Get-FileHash "release/DataRemovalTracker-SelfContained.bat" -Algorithm SHA256).Hash
+          $batHash = (Get-FileHash "release/versions/v2.0 DataRemovalTracker-SelfContained.bat" -Algorithm SHA256).Hash
 
           @(
             "$zipHash  $package.zip"
-            "$batHash  DataRemovalTracker-SelfContained.bat"
+            "$batHash  versions/v2.0 DataRemovalTracker-SelfContained.bat"
           ) | Set-Content -Path "SHA256SUMS.txt" -Encoding ascii
 
           Write-Host "Release package prepared: $package.zip"
 
       - name: Upload Manual Release Artifact
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: CurrentDataRemovalFile-manual-${{ github.run_number }}
           path: |
             CurrentDataRemovalFile-manual-${{ github.run_number }}.zip
             SHA256SUMS.txt
-            release/DataRemovalTracker-SelfContained.bat
+            release/versions/v2.0 DataRemovalTracker-SelfContained.bat
           if-no-files-found: error
           retention-days: 30
 
@@ -101,7 +101,7 @@ jobs:
 
           gh release create $version `
             "$package.zip" `
-            "release/DataRemovalTracker-SelfContained.bat" `
+            "release/versions/v2.0 DataRemovalTracker-SelfContained.bat" `
             "SHA256SUMS.txt" `
             --title "CurrentDataRemovalFile $version" `
             --generate-notes
