@@ -2,7 +2,7 @@
 
 ### Data Removal Tracker — Private Local Control Center
 
-A self-contained Windows launcher and application distribution designed to help users manage, organize, and track data-removal activities through a locally hosted dashboard.
+A self-contained Windows launcher and application distribution designed to help users remove and track data-removal activities through a locally hosted dashboard.
 
 ---
 
