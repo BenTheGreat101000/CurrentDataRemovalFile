@@ -1,6 +1,6 @@
 # CurrentDataRemovalFile
 
-### Data Removal Tracker — Private Local Control Center
+## Data Removal Tracker — Private Local Control Center
 
 A self-contained Windows launcher and application distribution designed to help users remove and track data-removal activities through a locally hosted dashboard.
 
@@ -17,6 +17,7 @@ The project is designed to simplify application management while keeping the lau
 ## Features
 
 ### Application Management
+
 - Launch the local application dashboard.
 - Install or repair the application.
 - Restore application files from the embedded archive.
@@ -24,11 +25,13 @@ The project is designed to simplify application management while keeping the lau
 - Maintain an isolated Python virtual environment.
 
 ### Local Dashboard
+
 - Launch the application through a browser.
 - Host the dashboard locally at `http://127.0.0.1:8765`.
 - Access the application through its local interface.
 
 ### Maintenance and Diagnostics
+
 - Run available adapter self-tests.
 - Inspect launcher activity logs.
 - Open the application directory.
@@ -36,6 +39,7 @@ The project is designed to simplify application management while keeping the lau
 - Create dated local data backups.
 
 ### Self-Contained Distribution
+
 - Application archive embedded directly inside the BAT file.
 - No GitHub download required during installation.
 - Automatic extraction of the embedded application archive.
@@ -44,8 +48,6 @@ The project is designed to simplify application management while keeping the lau
 ---
 
 ## Requirements
-
-The following are required or used by the launcher:
 
 | Component | Purpose |
 |---|---|
@@ -63,7 +65,7 @@ A working internet connection may be required to install Python dependencies and
 
 ## Installation
 
-1. Download the official `DataRemovalTracker-SelfContained.bat` file from this repository.
+1. Download `DataRemovalTracker-SelfContained.bat` from this repository.
 2. Save it somewhere accessible on your Windows computer.
 3. Run the BAT file.
 4. Select **INSTALL / REPAIR** from the menu.
@@ -133,8 +135,8 @@ CurrentDataRemovalFile/
 │
 ├── DataRemovalTracker-SelfContained.bat
 │
-├── Full LICENSE
-├── Simplified License
+├── LICENSE
+├── LICENSE-SUMMARY.md
 ├── README.md
 ├── CHANGELOG.md
 ├── ARCHITECTURE.md
@@ -144,6 +146,7 @@ CurrentDataRemovalFile/
 │
 ├── .gitignore
 ├── .gitattributes
+├── .markdownlint-cli2.jsonc
 │
 └── .github/
     ├── dependabot.yml
@@ -158,7 +161,8 @@ CurrentDataRemovalFile/
     └── workflows/
         ├── tests.yml
         ├── release.yml
-        └── link-check.yml
+        ├── link-check.yml
+        └── markdown-lint.yml
 ```
 
 The Windows batch file is the main self-contained application launcher. The documentation explains the project, its architecture, support process, security reporting, and contribution guidelines. GitHub workflows automate repository checks and release preparation.
@@ -187,11 +191,9 @@ Inspect the displayed error messages and launcher log for additional information
 
 ## Releases
 
-Official releases are published through GitHub Releases.
+When a versioned release is published, it will appear in the repository's GitHub Releases section.
 
-Use the latest available release for the newest published launcher version.
-
-Each release may include:
+A published release may include:
 
 - The self-contained BAT launcher.
 - A packaged copy of the launcher.
@@ -206,14 +208,14 @@ See [SECURITY.md](SECURITY.md) for the vulnerability reporting policy.
 
 ## License
 
-This project includes two license documents:
+This project uses a custom license.
 
-- **[Full LICENSE](Full%20LICENSE)** — the complete license text and terms.
-- **[Simplified License](Simplified%20License)** — a more readable explanation of the license.
+- **[LICENSE](LICENSE)** — the complete primary license and controlling terms.
+- **[LICENSE-SUMMARY.md](LICENSE-SUMMARY.md)** — a simplified, secondary explanation for convenience.
 
-The simplified document is provided for convenience. Read the full license for the complete terms and conditions.
+The summary is incomplete and does not replace the full license. If there is any difference between the two documents, refer to the complete license.
 
-By using, copying, modifying, or distributing this project, you agree to follow the applicable license terms.
+By using, copying, modifying, or distributing this project, you are responsible for complying with the applicable license terms.
 
 **Project:** CurrentDataRemovalFile  
 **Author:** BenTheGreat101000  
