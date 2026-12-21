@@ -73,17 +73,57 @@ if errorlevel 1 (
 pause
 goto MENU
 
+
 :SETUPPY
 echo.
 echo   [ PYTHON ENVIRONMENT ]
+
+set "PYTHON="
+
 where py >nul 2>&1
 if not errorlevel 1 (
-  set "PYTHON=py -3"
-) else (
-  where python >nul 2>&1
-  if errorlevel 1 (
-    echo   [ERROR] Python 3 was not found. Install Python 3 and try again.
+    py -3 --version >nul 2>&1
+    if not errorlevel 1 set "PYTHON=py -3"
+)
+
+if not defined PYTHON (
+    where python >nul 2>&1
+    if not errorlevel 1 (
+        python --version >nul 2>&1
+        if not errorlevel 1 set "PYTHON=python"
+    )
+)
+
+if not defined PYTHON (
+    echo   [ERROR] Python 3 was not found.
+    echo   Install Python 3 and try again.
     exit /b 1
+)
+
+if not exist "%DTR_VENV%\Scripts\python.exe" (
+    echo   Creating isolated Python environment...
+    %PYTHON% -m venv "%DTR_VENV%"
+    if errorlevel 1 exit /b 1
+)
+
+echo   Installing / verifying Python dependencies...
+"%DTR_VENV%\Scripts\python.exe" -m pip install --disable-pip-version-check -r "%DTR_APP%\requirements.txt"
+
+if errorlevel 1 (
+    echo   [ERROR] Dependency installation failed.
+    exit /b 1
+)
+
+echo   Installing Playwright Chromium if needed...
+"%DTR_VENV%\Scripts\python.exe" -m playwright install chromium
+
+if errorlevel 1 (
+    echo   [WARNING] Chromium installation did not complete.
+    echo   Browser automation may not work.
+)
+
+exit /b 0
+
   )
   set "PYTHON=python"
 )
