@@ -131,17 +131,37 @@ The existence of a local dashboard does not establish that every application ope
 ```text
 CurrentDataRemovalFile/
 │
-├── .github/
-│   ├── dependabot.yml
-│   └── workflows/
-│       └── release.yml
-│
 ├── DataRemovalTracker-SelfContained.bat
+│
+├── Full LICENSE
+├── Simplified License
 ├── README.md
+├── CHANGELOG.md
+├── ARCHITECTURE.md
+├── CONTRIBUTING.md
 ├── SECURITY.md
-├── LICENSE
-└── CHANGELOG.md
+├── SUPPORT.md
+│
+├── .gitignore
+├── .gitattributes
+│
+└── .github/
+    ├── dependabot.yml
+    ├── PULL_REQUEST_TEMPLATE.md
+    │
+    ├── ISSUE_TEMPLATE/
+    │   ├── bug_report.yml
+    │   ├── feature_request.yml
+    │   ├── question.yml
+    │   └── config.yml
+    │
+    └── workflows/
+        ├── tests.yml
+        ├── release.yml
+        └── link-check.yml
 ```
+
+The Windows batch file is the main self-contained application launcher. The documentation explains the project, its architecture, support process, security reporting, and contribution guidelines. GitHub workflows automate repository checks and release preparation.
 
 ## Troubleshooting
 
