@@ -186,11 +186,14 @@ See [SECURITY.md](SECURITY.md) for the vulnerability reporting policy.
 
 ## License
 
-This project is distributed under the custom Open Use License included in [LICENSE](LICENSE).
+This project includes two license documents:
 
-Users are permitted to use, modify, and redistribute the Software subject to the applicable license terms.
+- **[Full LICENSE](Full%20LICENSE)** — the complete license text and terms.
+- **[Simplified License](Simplified%20License)** — a more readable explanation of the license.
 
----
+The simplified document is provided for convenience. Read the full license for the complete terms and conditions.
+
+By using, copying, modifying, or distributing this project, you agree to follow the applicable license terms.
 
 **Project:** CurrentDataRemovalFile  
 **Author:** BenTheGreat101000  
