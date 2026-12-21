@@ -7,62 +7,58 @@
 
 ## Data Removal Tracker â€” Private Local Control Center
 
-CurrentDataRemovalFile is a self-contained Windows launcher and application distribution for the Data Removal Tracker application.
+CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. The current primary distribution is V4.
 
-The launcher contains an embedded application archive. Installation extracts the bundled application locally rather than downloading its application files from this GitHub repository.
+The launcher contains an embedded application archive. Installation extracts the bundled application locally; the repository itself is not used as an application download source during normal installation.
 
 ## Current version
 
-### V4.0 - Current primary launcher
+**V4.0 â€” current primary launcher**
 
 `versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
-V1, V2, and V3 are retained as historical versions.
+V1, V2, and V3 remain in the repository as historical launchers. They are not the recommended current version.
 
-## Features
+## What is included
 
-### V4 UX improvements
-- Responsive dashboard styling with a consistent visual system.
-- Light and dark appearance support based on system preference.
-- Clearer keyboard focus, button states, and reduced-motion support.
-- Automatic local server startup, readiness checks, and browser opening.
-- Python 3.12/3.13 selection with validation and dependency caching.
-- Persistent server logs and safer diagnostics.
-- A confirmed local server stop option that verifies the target process first.
+- A self-contained Windows launcher with an embedded application archive.
+- Install, repair, launch, diagnostics, self-test, backup, and maintenance options in V4.
+- A local dashboard served at `http://127.0.0.1:8765`.
+- An isolated Python virtual environment.
+- Launcher and application logs.
+- Local backup support.
+- Repository documentation, issue templates, and automated validation workflows.
+- Release packaging with SHA-256 checksums.
 
-### Application management
-- Install and repair the application.
-- Launch the local dashboard.
-- Maintain an isolated Python virtual environment.
-- Restore application files from the embedded archive.
-
-### Diagnostics and maintenance
-- Run available application self-tests.
-- Inspect launcher logs.
-- View system information.
-- Check application files and local health.
-- Open application and data directories.
-- Create dated local data backups.
-
-### Distribution
-- Self-contained embedded application archive.
-- No GitHub application download required during installation.
-- SHA-256 checksums generated for packaged releases.
-- Historical launcher versions retained in the repository.
+Feature descriptions refer to the V4 launcher and repository checks. They do not guarantee that every third-party service, integration, or application operation is offline.
 
 ## Installation
 
 1. Open the [versions directory](versions/).
 2. Download `V4.0 DataRemovalTracker-SelfContained.bat`.
-3. Save the file on your Windows computer.
+3. Save it on your Windows computer.
 4. Run the launcher.
-5. Select **INSTALL / REPAIR**.
-6. Allow setup to complete.
-7. Select **LAUNCH APPLICATION**.
+5. Choose **Install / Repair**.
+6. Wait for setup and dependency installation to finish.
+7. Choose **Launch Dashboard**.
 
-The documented default directories are:
+Use the launcher's own menu labels if they differ slightly from the wording above.
 
-| Component | Location |
+## Requirements
+
+| Requirement | Why it is needed |
+| --- | --- |
+| Windows | Supported launcher platform |
+| Python 3.12 or 3.13 | Preferred application runtime in V4 |
+| pip and Python `venv` | Dependency installation and environment isolation |
+| Internet access during setup | May be needed for Python packages and browser components |
+| Playwright / Chromium | Used by the bundled application's browser automation features |
+
+V4 prefers a verified Python 3.12 installation, then Python 3.13. It validates the selected interpreter before creating the virtual environment. Exact requirements can change with the embedded application; review the bundled `requirements.txt` when auditing a particular launcher build.
+
+## Default local locations
+
+| Item | Default location |
 | --- | --- |
 | Application | `%LOCALAPPDATA%\DataRemovalTracker\app\` |
 | Virtual environment | `%LOCALAPPDATA%\DataRemovalTracker\.venv\` |
@@ -70,103 +66,101 @@ The documented default directories are:
 | Launcher log | `%LOCALAPPDATA%\DataRemovalTracker\launcher.log` |
 | Backups | `%USERPROFILE%\Documents\DataRemovalTracker-Backups\` |
 
-## Requirements
+The dashboard address is `http://127.0.0.1:8765`. A loopback address limits the dashboard listener to the local machine; it does not prove that all application operations avoid external services.
 
-| Component | Purpose |
-| --- | --- |
-| Windows | Operating system |
-| Python 3 | Application runtime |
-| pip | Dependency installation |
-| Python venv | Isolated environment |
-| Playwright | Browser automation |
-| Chromium | Browser automation engine |
-| PowerShell | Launcher maintenance and setup |
+## Repository contents
 
-V4 prefers a verified Python 3.12 installation, then Python 3.13. It checks the selected interpreter before creating the virtual environment.
-
-An internet connection may be needed to install Python dependencies and Chromium.
-
-## Dashboard
-
-The documented local dashboard address is `http://127.0.0.1:8765`.
-
-The application uses a loopback address for its local interface. This does not establish that every application operation is offline or that every integration avoids external services.
-
-## Repository structure
+The repository is intentionally organized around launcher distributions, documentation, and GitHub automation. The application source is bundled inside the V4 launcher's embedded archive rather than maintained as a separate top-level source directory.
 
 ```text
 CurrentDataRemovalFile/
+|-- .github/
+|   |-- ISSUE_TEMPLATE/
+|   |   |-- bug_report.yml
+|   |   |-- config.yml
+|   |   |-- feature_request.yml
+|   |   `-- question.yml
+|   |-- workflows/
+|   |   |-- codeql.yml
+|   |   |-- link-check.yml
+|   |   |-- markdown-lint.yml
+|   |   |-- release.yml
+|   |   `-- tests.yml
+|   |-- CODEOWNERS
+|   |-- FUNDING.yml
+|   `-- PULL_REQUEST_TEMPLATE.md
 |-- versions/
 |   |-- V1.0 DataRemovalTracker-SelfContained.bat
 |   |-- v2.0 DataRemovalTracker-SelfContained.bat
 |   |-- V3.0 DataRemovalTracker-SelfContained.bat
 |   `-- V4.0 DataRemovalTracker-SelfContained.bat
-|-- .github/
-|   |-- ISSUE_TEMPLATE/
-|   `-- workflows/
-|-- README.md
-|-- CHANGELOG.md
+|-- .gitattributes
+|-- .gitignore
+|-- .markdownlint-cli2.jsonc
 |-- ARCHITECTURE.md
+|-- CHANGELOG.md
+|-- CITATION.cff
+|-- CODE_OF_CONDUCT.md
 |-- CONTRIBUTING.md
+|-- FILE-INDEX.md
+|-- LICENSE
+|-- LICENSE-SUMMARY.md
+|-- README.md
+|-- RELEASING.md
+|-- ROADMAP.md
 |-- SECURITY.md
 |-- SUPPORT.md
-|-- CODE_OF_CONDUCT.md
-|-- ROADMAP.md
-|-- RELEASING.md
-|-- CITATION.cff
-|-- LICENSE
-`-- LICENSE-SUMMARY.md
+`-- TROUBLESHOOTING.md
 ```
 
-## Automated validation
+For a description of every tracked project file, see [FILE-INDEX.md](FILE-INDEX.md). For common setup and runtime problems, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-GitHub Actions provides automated checks for:
+## Automated checks
 
-- Embedded application archive integrity and required files.
-- Python source syntax, dependency installation, and included adapter self-tests.
+GitHub Actions currently checks:
+
+- Required repository files and V4 documentation metadata.
+- The embedded ZIP archive and required application files.
+- Python source syntax.
+- Dependency installation and bundled adapter self-tests.
 - Markdown formatting and documentation links.
 - GitHub Actions security analysis through CodeQL.
 
-Passing automated checks does not replace interactive testing on a real Windows installation.
+A passing workflow means the checks in that workflow passed. It does not replace interactive testing on a real Windows computer.
 
 ## Releases
 
-Official published releases are available from the [GitHub Releases page](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/releases).
+Official packages are published through the [GitHub Releases page](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/releases). The release workflow validates the V4 launcher, packages it, and generates SHA-256 checksums.
 
-Release packages include the self-contained launcher and SHA-256 checksums. See [RELEASING.md](RELEASING.md) for release procedures.
+Read [RELEASING.md](RELEASING.md) before creating a release. Never create a release tag merely to test the workflow.
 
 ## Documentation
 
-| Document | Description |
+| Document | Purpose |
 | --- | --- |
-| [Architecture](ARCHITECTURE.md) | Project structure and design |
-| [Changelog](CHANGELOG.md) | Version history |
-| [Contributing](CONTRIBUTING.md) | Contribution instructions |
-| [Security](SECURITY.md) | Security policy |
-| [Support](SUPPORT.md) | Troubleshooting and assistance |
+| [Architecture](ARCHITECTURE.md) | Distribution model, runtime boundaries, and design |
+| [File index](FILE-INDEX.md) | Inventory of repository files and their roles |
+| [Troubleshooting](TROUBLESHOOTING.md) | Common installation and runtime checks |
+| [Changelog](CHANGELOG.md) | Recorded changes by version |
+| [Roadmap](ROADMAP.md) | Planned work, clearly separated from shipped features |
+| [Contributing](CONTRIBUTING.md) | Contribution and validation guidance |
+| [Security](SECURITY.md) | Vulnerability reporting and security boundaries |
+| [Support](SUPPORT.md) | Help and issue-reporting guidance |
+| [Releasing](RELEASING.md) | Release workflow |
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community standards |
-| [Roadmap](ROADMAP.md) | Development priorities |
-| [Releasing](RELEASING.md) | Release procedure |
-| [Citation](CITATION.cff) | Software citation metadata |
-| [License](LICENSE) | Full license |
-| [License Summary](LICENSE-SUMMARY.md) | Simplified license explanation |
+| [Citation](CITATION.cff) | Citation metadata |
+| [License](LICENSE) | Full license terms |
+| [License summary](LICENSE-SUMMARY.md) | Plain-language overview of the license |
 
-## Privacy
+## Privacy and intended use
 
-The project is intended for adults aged 18 years and older.
-
-The application may handle locally stored information and interact with external services. Review the actual application behavior and applicable provider policies before use. Protect local data, backups, and logs.
+The project is intended for adults aged 18 and older. The application may process locally stored information and interact with external services. Review the application's behavior and relevant provider policies before use. Treat databases, logs, screenshots, and backups as potentially sensitive.
 
 ## License
 
-This project uses a custom license.
+This project uses a custom license. [LICENSE](LICENSE) contains the full terms; [LICENSE-SUMMARY.md](LICENSE-SUMMARY.md) is an informational summary. The full license controls if the documents differ.
 
-- [LICENSE](LICENSE) contains the complete primary license.
-- [LICENSE-SUMMARY.md](LICENSE-SUMMARY.md) provides a simplified explanation.
-
-The full license controls if the documents differ.
-
-**Project:** CurrentDataRemovalFile  
-**Author:** BenTheGreat101000  
-**Platform:** Windows  
+**Repository:** `BenTheGreat101000/CurrentDataRemovalFile`
+**Platform:** Windows
+**Current launcher:** V4.0
 **Intended audience:** Adults aged 18 and older

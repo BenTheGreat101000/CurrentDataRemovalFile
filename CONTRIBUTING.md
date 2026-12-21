@@ -5,7 +5,7 @@ Contributions should improve correctness, reliability, security, accessibility, 
 ## Before contributing
 
 1. Read [README.md](README.md).
-2. Review [ARCHITECTURE.md](ARCHITECTURE.md).
+2. Review [ARCHITECTURE.md](ARCHITECTURE.md) and [FILE-INDEX.md](FILE-INDEX.md).
 3. Follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 4. Read [SECURITY.md](SECURITY.md) before reporting vulnerabilities.
 5. Check existing issues and pull requests.
@@ -25,7 +25,9 @@ Contributions should improve correctness, reliability, security, accessibility, 
 - Do not silently change application data locations.
 - Do not add unnecessary dependencies.
 - Do not commit credentials, tokens, passwords, personal information, or private application data.
-- Do not manually edit embedded Base64 archive lines unless the complete payload is being regenerated and validated.
+- Do not manually edit embedded Base64 archive lines; regenerate and validate the complete launcher when changing its bundled application.
+- Keep historical launcher files intact unless a change explicitly targets them.
+- Keep repository documentation and its file inventory synchronized.
 - Clearly document new requirements and compatibility changes.
 - Keep pull requests focused.
 
@@ -37,9 +39,7 @@ Automated checks do not replace interactive testing of the launcher on a support
 
 ## Pull requests
 
-Explain what changed, why it is necessary, which files were affected, how it was tested, and whether existing behavior changed.
-
-Complete the pull request checklist and remove sensitive information from logs or screenshots before attaching them.
+Explain what changed, why it is necessary, which files were affected, how it was tested, and whether existing behavior changed. Complete the pull request checklist and remove sensitive information from logs or screenshots before attaching them.
 
 ## Bug reports and feature requests
 

@@ -4,13 +4,14 @@ This document records possible project priorities. It is a planning document, no
 
 ## Current foundation
 
-- [x] Self-contained V3 Windows launcher (historical).
-- [x] V4 self-contained launcher and dashboard UX improvements.
+- [x] Self-contained V4 Windows launcher and dashboard UX improvements.
+- [x] Historical V1, V2, and V3 launchers retained.
 - [x] Embedded application archive validation.
 - [x] Automated Python syntax and application self-tests.
 - [x] Markdown linting and documentation link checking.
 - [x] GitHub Actions CodeQL analysis.
 - [x] Automated release packaging and checksums.
+- [x] Repository file index and troubleshooting guide.
 
 ## Maintenance priorities
 
@@ -26,8 +27,8 @@ This document records possible project priorities. It is a planning document, no
 - [ ] More complete integration tests on supported Windows versions.
 - [ ] Automated comparison of embedded application versions.
 - [ ] Additional integrity checks for release artifacts.
-- [ ] More detailed troubleshooting and recovery guidance.
 - [ ] Optional signed release artifacts, subject to an appropriate signing process.
+- [ ] Consider separating maintainable application source from the launcher payload, if the distribution model is deliberately redesigned.
 
 ## Scope and status
 

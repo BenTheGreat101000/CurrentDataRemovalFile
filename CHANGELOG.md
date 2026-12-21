@@ -1,5 +1,19 @@
 # Changelog
 
+All notable project changes are recorded here. Repository documentation changes are distinguished from changes to the application embedded in a launcher.
+
+## [Unreleased]
+
+### Added
+- A complete repository file index.
+- A dedicated troubleshooting guide.
+- Clearer repository navigation and documentation cross-links.
+
+### Changed
+- Reorganized the README around installation, requirements, repository contents, validation, and support.
+- Clarified the boundary between repository documentation and the embedded application payload.
+- Expanded architecture and contribution guidance.
+
 ## [4.0.0] - 2026-12-21
 
 ### Added
@@ -15,18 +29,6 @@
 - Embedded self-contained application distribution.
 - Existing local application data and backup locations.
 - V1, V2, and V3 launcher files as historical versions.
-All notable project changes are recorded here. This changelog distinguishes repository maintenance from changes to the application embedded in a launcher.
-
-## [Unreleased]
-
-### Added
-- Repository citation metadata and contribution standards.
-- Release and development documentation.
-- Expanded repository validation.
-
-### Changed
-- Improved architecture, security, and support documentation.
-- Strengthened release archive verification.
 
 ## [3.0.0] - 2026-12-21
 

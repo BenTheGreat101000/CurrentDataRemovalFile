@@ -5,10 +5,10 @@ This document explains how to request help with CurrentDataRemovalFile.
 ## Before requesting support
 
 1. Read [README.md](README.md).
-2. Review its troubleshooting and installation information.
+2. Follow the relevant steps in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 3. Confirm which launcher version you are using.
 4. Check existing GitHub issues for similar problems.
-5. Run available launcher diagnostics when appropriate.
+5. Run the launcher's available diagnostics when appropriate.
 
 ## Reporting a problem
 
@@ -20,19 +20,15 @@ Before sharing logs, screenshots, or diagnostic output, remove passwords, API ke
 
 Do not upload a complete application data directory or backup.
 
-## Installation problems
+## Installation and dashboard problems
 
-Check that Windows is supported, Python 3 is available, internet access is available when dependencies must be installed, required files have not been removed or quarantined, and the application can access its installation and data directories.
-
-## Launcher and dashboard problems
-
-Use the launcher's available diagnostics and log options. The documented local dashboard is `http://127.0.0.1:8765`.
+Use the launcher's install/repair and diagnostic options as appropriate. The documented local dashboard is `http://127.0.0.1:8765`. Review [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for the next checks.
 
 A failed dashboard connection does not by itself identify the cause. Check launcher output and application logs.
 
 ## Security problems
 
-Do not post vulnerabilities in public issues. Follow [SECURITY.md](SECURITY.md).
+Do not post vulnerabilities in public issues. Follow [SECURITY.md](SECURITY.md) and use the repository's private vulnerability reporting route when available.
 
 ## Response expectations
 
