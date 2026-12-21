@@ -78,7 +78,7 @@ jobs:
 
       - name: Upload Manual Release Artifact
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: CurrentDataRemovalFile-manual-${{ github.run_number }}
           path: |
