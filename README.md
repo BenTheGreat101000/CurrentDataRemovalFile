@@ -6,6 +6,11 @@ A self-contained Windows launcher and application distribution designed to help 
 
 ---
 
+## Dashboard Preview
+
+![Data Removal Tracker Dashboard](assets/screenshots/dashboard.png)
+
+
 ## Overview
 
 CurrentDataRemovalFile provides a convenient way to install, launch, maintain, and access the Data Removal Tracker application through a single Windows batch file.
