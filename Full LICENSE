@@ -1,0 +1,464 @@
+# CURRENTDATAREMOVALFILE
+# COMPREHENSIVE OPEN USE, MODIFICATION, AND DISTRIBUTION LICENSE
+
+**Copyright © 2026 BenTheGreat101000. All Rights Reserved Except as Expressly Licensed Herein.**
+
+**License Classification:** Custom Open Use License  
+**Project:** CurrentDataRemovalFile  
+**Original Author and Copyright Holder:** BenTheGreat101000  
+**Intended User Age:** Eighteen (18) Years of Age or Older  
+**Effective Date:** December 20, 2026
+
+---
+
+## PREAMBLE
+
+This License Agreement (hereinafter referred to as the "Agreement" or "License") establishes the terms, conditions, permissions, limitations, disclaimers, and obligations governing the possession, access, execution, reproduction, modification, redistribution, publication, and other forms of utilization of the software project known as **CurrentDataRemovalFile**, including its associated source files, executable scripts, documentation, supplementary materials, and derivative implementations (collectively referred to as the "Software").
+
+The primary objective of this Agreement is to provide broad and permissive authorization for individuals, organizations, institutions, developers, and other parties to utilize and adapt the Software without imposing unnecessary licensing barriers, financial obligations, or requirements for obtaining individualized authorization from the original author.
+
+Notwithstanding the foregoing grant of permissions, this Agreement establishes certain express conditions concerning intended user eligibility, representations regarding modified distributions, intellectual property attribution, warranty exclusions, liability limitations, and the allocation of responsibility between the original author and subsequent users or distributors.
+
+By accessing, downloading, installing, executing, copying, modifying, distributing, or otherwise utilizing the Software, the individual or entity undertaking such activity acknowledges that they have read, understood, and agreed to the applicable provisions of this Agreement, to the extent permitted by applicable law.
+
+---
+
+## ARTICLE I — DEFINITIONS AND INTERPRETATION
+
+For the purposes of this Agreement, the following definitions shall apply:
+
+**1.1. "Software"** shall mean the complete CurrentDataRemovalFile project, including all original files, scripts, source code, documentation, configurations, supplementary resources, and materials distributed as part of the project.
+
+**1.2. "Author"** shall mean BenTheGreat101000, being the original creator and copyright holder of the Software, subject to any third-party intellectual property rights that may independently apply.
+
+**1.3. "User"** shall mean any natural person, legal entity, organization, institution, developer, administrator, or other party that accesses, obtains, executes, modifies, or otherwise utilizes the Software.
+
+**1.4. "Redistribution"** shall mean the transfer, publication, dissemination, republication, sublicensing where legally permissible, or other provision of the Software or any portion thereof to another party, whether electronically, physically, privately, or publicly.
+
+**1.5. "Derivative Work"** shall mean any modified, adapted, translated, enhanced, extended, incorporated, or otherwise transformed version of the Software, to the extent such modifications constitute a derivative work under applicable intellectual property law.
+
+**1.6. "Original Distribution"** shall mean the version of the Software published or otherwise made available by the Author.
+
+**1.7. "Modified Distribution"** shall mean any version of the Software that has been altered, supplemented, adapted, or otherwise changed by a party other than the Author.
+
+**1.8. "Third-Party Components"** shall mean any software, libraries, resources, services, code, trademarks, or intellectual property belonging to parties other than the Author.
+
+**1.9. "Applicable Law"** shall mean the statutes, regulations, judicial decisions, and other legally binding requirements applicable to the relevant User, transaction, jurisdiction, or activity.
+
+---
+
+## ARTICLE II — GRANT OF LICENSE AND GENERAL AUTHORIZATION
+
+**2.1. Broad Grant of Permission.**
+
+Subject to the terms and conditions expressly established herein, the Author hereby grants every User a worldwide, non-exclusive, royalty-free, perpetual, and irrevocable license, to the extent legally permissible, to exercise the rights described in this Article.
+
+Such authorization shall extend to personal, educational, research, institutional, organizational, and commercial utilization.
+
+**2.2. Authorized Activities.**
+
+Without requiring advance written authorization, individual approval, or payment of licensing fees to the Author, Users are expressly permitted to:
+
+a. Download, install, access, and execute the Software.
+
+b. Reproduce and create copies of the Software.
+
+c. Modify, edit, adapt, enhance, and customize the Software.
+
+d. Create and distribute Derivative Works.
+
+e. Publish and redistribute original or modified versions.
+
+f. Incorporate the Software into independent projects and applications.
+
+g. Utilize the Software in commercial or non-commercial environments.
+
+h. Host, mirror, archive, or otherwise make the Software available through distribution platforms.
+
+i. Study, inspect, analyze, and examine the Software's implementation.
+
+j. Develop supplementary functionality, integrations, extensions, and improvements.
+
+k. Share the Software with individuals, organizations, and other interested parties.
+
+**2.3. Absence of Royalty Obligations.**
+
+No royalty, recurring subscription, licensing payment, or other monetary consideration shall be payable to the Author solely as a consequence of exercising the permissions expressly granted under this Agreement.
+
+**2.4. No Individual Authorization Requirement.**
+
+Users shall not be required to contact the Author, obtain individualized permission, or enter into a separate licensing arrangement merely to undertake an activity authorized by this Agreement.
+
+**2.5. Scope of Authorization.**
+
+The permissions granted herein shall apply to the Software as distributed by the Author and to qualifying Derivative Works, subject to the limitations imposed by applicable law and the rights of third parties.
+
+---
+
+## ARTICLE III — AGE ELIGIBILITY AND INTENDED USER RESTRICTION
+
+**3.1. Exclusive Intended Audience.**
+
+CurrentDataRemovalFile is expressly designed, intended, and designated for use by individuals who have attained the age of eighteen (18) years.
+
+Accordingly, the Software is not intended, marketed, represented, or designed as a child-directed application or as a service intended for individuals under the age of eighteen (18).
+
+**3.2. Age Representation.**
+
+Users are expected to satisfy the foregoing minimum age requirement before independently accessing or utilizing the Software.
+
+By proceeding with use, the User represents that they satisfy the stated age eligibility requirement, to the extent such representation is legally effective.
+
+**3.3. Child-Related Information.**
+
+The Software's intended operational purpose concerns the tracking and management of data-removal activities associated with adult users.
+
+The Software is not intended to function as a mechanism for collecting, soliciting, maintaining, or processing personal information belonging to children.
+
+**3.4. No Authorization for Child Data Collection.**
+
+Nothing in this Agreement shall be interpreted as granting permission to use the Software to unlawfully obtain, collect, solicit, retain, disclose, or otherwise process personal information belonging to a child.
+
+**3.5. Independent Legal Obligations.**
+
+Users and distributors remain independently responsible for compliance with all applicable child-privacy, consumer-protection, information-security, and data-protection requirements.
+
+Nothing herein shall supersede, diminish, or waive any statutory obligation that applies independently of this License.
+
+**3.6. No Representation of Regulatory Certification.**
+
+The designation of the Software as intended for adults shall not, by itself, constitute a representation that the Software has been independently audited, certified, approved, or determined to comply with any particular privacy statute or regulatory framework.
+
+---
+
+## ARTICLE IV — MODIFICATION, ADAPTATION, AND DERIVATIVE DEVELOPMENT
+
+**4.1. Modification Rights.**
+
+Users are expressly authorized to modify any portion of the Software for purposes including, but not limited to, functionality improvements, defect correction, interface alterations, compatibility enhancements, optimization, accessibility, and the development of additional capabilities.
+
+**4.2. Independent Development.**
+
+Users may create independent implementations, supplementary tools, and Derivative Works based upon the Software, subject to applicable intellectual property law and any independently applicable third-party licensing requirements.
+
+**4.3. Modified Versions.**
+
+A User distributing a Modified Distribution is responsible for ensuring that the resulting distribution does not falsely represent modifications as having been authored, reviewed, approved, or officially published by the original Author.
+
+**4.4. No Mandatory Publication.**
+
+Nothing in this Agreement shall require a User to publicly disclose, publish, or otherwise distribute modifications made for private or internal use.
+
+**4.5. Responsibility for Modifications.**
+
+The party responsible for making modifications shall bear responsibility for evaluating their accuracy, security, compatibility, functionality, and suitability for the intended deployment environment.
+
+---
+
+## ARTICLE V — REDISTRIBUTION AND PUBLICATION
+
+**5.1. General Redistribution Authorization.**
+
+Redistribution of the Software is expressly permitted without the requirement of obtaining advance approval from the Author.
+
+**5.2. Distribution Channels.**
+
+Authorized redistribution may occur through websites, repositories, software archives, file-hosting services, educational platforms, institutional systems, private networks, and other lawful distribution mechanisms.
+
+**5.3. Commercial Redistribution.**
+
+The Software may be redistributed or incorporated into commercial offerings without the payment of royalties to the Author, subject to applicable law and third-party rights.
+
+**5.4. Accurate Representation.**
+
+Distributors shall not knowingly make materially false representations concerning the origin, authorship, integrity, functionality, security, or official status of a distributed version.
+
+**5.5. Separate Distribution Terms.**
+
+A distributor may establish independent terms governing services, hosting, support, or additional materials they provide, provided that such terms do not purport to eliminate rights already granted to recipients under this Agreement with respect to the original Software.
+
+---
+
+## ARTICLE VI — INTELLECTUAL PROPERTY AND ATTRIBUTION
+
+**6.1. Retention of Ownership.**
+
+Except for the rights expressly licensed herein, all rights, title, and interest held by the Author in the original Software shall remain with the Author.
+
+**6.2. No Automatic Transfer of Ownership.**
+
+The permissions granted under this Agreement shall not constitute an assignment, sale, conveyance, or transfer of copyright ownership.
+
+**6.3. Attribution.**
+
+Acknowledgment of the original project and its Author is appreciated, particularly in public distributions and derivative projects, but is not a mandatory condition of the permissions granted herein unless otherwise required by applicable law.
+
+**6.4. Misrepresentation of Authorship.**
+
+No User shall knowingly misrepresent the original Software as having been independently created by that User.
+
+**6.5. Third-Party Intellectual Property.**
+
+This Agreement does not grant ownership of, or automatically authorize the use of, trademarks, copyrighted materials, proprietary components, or other intellectual property belonging to third parties.
+
+**6.6. Trademarks and Project Identity.**
+
+Nothing herein shall be construed as granting an unrestricted right to use the Author's personal identity, project branding, or trademarks in a manner that falsely suggests official endorsement, affiliation, or sponsorship.
+
+---
+
+## ARTICLE VII — DISCLAIMER OF WARRANTIES
+
+**7.1. Provision on an "AS IS" Basis.**
+
+THE SOFTWARE IS PROVIDED STRICTLY ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT REPRESENTATIONS, WARRANTIES, CONDITIONS, OR GUARANTEES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+
+**7.2. Exclusion of Implied Warranties.**
+
+To the extent legally permissible, the Author expressly disclaims implied warranties of:
+
+a. Merchantability.
+
+b. Fitness for a particular purpose.
+
+c. Non-infringement.
+
+d. Accuracy and completeness.
+
+e. Continuous availability.
+
+f. Compatibility with particular hardware or software configurations.
+
+g. Freedom from defects, errors, or interruptions.
+
+**7.3. Operational Reliability.**
+
+No representation is made that the Software shall operate uninterrupted, satisfy every User requirement, remain compatible with every future operating-system release, or produce any particular result.
+
+**7.4. Security and Integrity.**
+
+The Author does not warrant that the Software is immune from vulnerabilities, malicious interference, unauthorized modification, operational failures, or other security-related events.
+
+**7.5. Independent Evaluation.**
+
+Users are responsible for conducting whatever testing, inspection, verification, and risk assessment they consider appropriate before deploying or relying upon the Software.
+
+**7.6. Mandatory Legal Rights.**
+
+Nothing in this Article shall exclude a warranty or legal protection that cannot lawfully be excluded under applicable law.
+
+---
+
+## ARTICLE VIII — LIMITATION OF LIABILITY
+
+**8.1. Exclusion of Certain Damages.**
+
+To the fullest extent permitted by applicable law, the Author shall not be liable for indirect, incidental, consequential, special, exemplary, punitive, or other similar damages arising out of or relating to the possession, access, execution, modification, distribution, or inability to utilize the Software.
+
+**8.2. Examples of Excluded Losses.**
+
+Such exclusions may include, where legally permissible:
+
+a. Loss of data.
+
+b. Loss of profits or anticipated revenue.
+
+c. Business interruption.
+
+d. Loss of business opportunities.
+
+e. System failures or operational disruption.
+
+f. Loss arising from unauthorized access.
+
+g. Incompatibility with third-party systems.
+
+h. Errors introduced through subsequent modifications.
+
+**8.3. Independent User Responsibility.**
+
+Each User remains responsible for their own deployment decisions, operational procedures, backups, configurations, and compliance obligations.
+
+**8.4. Third-Party Conduct.**
+
+The Author shall not assume responsibility for the independent conduct, representations, modifications, distribution practices, or services of third parties.
+
+**8.5. Legal Limitations.**
+
+Nothing in this Article shall exclude or restrict liability to the extent that such exclusion or restriction is prohibited by applicable law.
+
+---
+
+## ARTICLE IX — INDEMNIFICATION
+
+**9.1. User Responsibility.**
+
+To the extent permitted by applicable law, a User who modifies, redistributes, commercially deploys, or otherwise independently exploits the Software shall remain responsible for claims, damages, liabilities, and expenses arising from that User's own conduct.
+
+**9.2. Third-Party Claims.**
+
+A User shall not represent that the Author has assumed responsibility for the User's independent modifications, representations, distribution activities, or contractual obligations.
+
+**9.3. Scope.**
+
+Nothing in this Article shall create an obligation to indemnify a party for that party's own misconduct where such an obligation would be unlawful or unenforceable.
+
+---
+
+## ARTICLE X — THIRD-PARTY SERVICES AND EXTERNAL DEPENDENCIES
+
+**10.1. Independent Services.**
+
+The Software may interact with, reference, or depend upon external websites, services, repositories, APIs, databases, or other third-party resources.
+
+**10.2. No Third-Party Endorsement.**
+
+The existence of such integrations shall not imply endorsement, sponsorship, partnership, or affiliation between the Author and any external provider.
+
+**10.3. Independent Terms.**
+
+Third-party services may be governed by their own terms of service, privacy policies, licensing conditions, and regulatory obligations.
+
+**10.4. Availability.**
+
+The Author does not guarantee the continued availability, accuracy, integrity, or accessibility of external services or resources.
+
+**10.5. Third-Party Changes.**
+
+Changes made by external providers may affect the Software's functionality, compatibility, or operational behavior without the Author having direct control over such changes.
+
+---
+
+## ARTICLE XI — PRIVACY AND DATA-PROTECTION RESPONSIBILITIES
+
+**11.1. Intended Privacy Purpose.**
+
+The Software is intended to assist adult users in managing and tracking data-removal activities.
+
+**11.2. No General Privacy Guarantee.**
+
+Nothing in this Agreement shall be construed as an unconditional guarantee that all information handled by the Software is private, secure, anonymous, encrypted, or inaccessible to third parties.
+
+**11.3. User Verification.**
+
+Users are responsible for independently examining the Software's implementation and determining whether its actual behavior satisfies their privacy and security requirements.
+
+**11.4. Legal Compliance.**
+
+Users shall not utilize the Software in a manner that violates applicable privacy, data-protection, cybersecurity, intellectual property, or other legal requirements.
+
+**11.5. No Legal or Professional Advice.**
+
+The Software and its accompanying documentation do not constitute legal advice, professional privacy advice, or a substitute for consultation with an appropriately qualified professional.
+
+---
+
+## ARTICLE XII — TERMINATION AND CONTINUITY OF RIGHTS
+
+**12.1. Continuing Authorization.**
+
+Subject to the conditions of this Agreement, the permissions granted herein are intended to remain in effect perpetually.
+
+**12.2. Irrevocability.**
+
+To the extent legally permissible, the license granted to a compliant User shall not be arbitrarily revoked merely because the Author subsequently changes their preferences concerning distribution or publication.
+
+**12.3. Material Breach.**
+
+Rights granted under this Agreement may be subject to termination in the event of a material breach, where termination is permitted under applicable law.
+
+**12.4. Existing Copies.**
+
+The continued possession or use of previously obtained copies shall remain subject to applicable law and the legal consequences of any material breach.
+
+**12.5. Survival.**
+
+Provisions concerning intellectual property, disclaimers, limitations of liability, indemnification, interpretation, and other provisions intended by their nature to survive shall continue to apply following termination, to the extent legally permissible.
+
+---
+
+## ARTICLE XIII — GOVERNING LAW AND JURISDICTION
+
+**13.1. Applicable Legal Framework.**
+
+This Agreement shall be interpreted in accordance with applicable intellectual property law and other relevant legal principles.
+
+**13.2. Jurisdictional Considerations.**
+
+The enforceability and interpretation of particular provisions may vary depending upon the jurisdiction in which the Software is obtained, accessed, modified, distributed, or utilized.
+
+**13.3. Mandatory Consumer Protections.**
+
+Nothing herein shall be interpreted as waiving mandatory statutory protections or rights that cannot lawfully be excluded, limited, or modified by agreement.
+
+**13.4. Dispute Resolution.**
+
+Any dispute arising in connection with this Agreement shall be addressed in accordance with applicable law and the jurisdictional rules governing the relevant parties and circumstances.
+
+---
+
+## ARTICLE XIV — SEVERABILITY AND CONSTRUCTION
+
+**14.1. Severability.**
+
+Should any provision of this Agreement be determined by a court or other competent authority to be invalid, unlawful, void, or unenforceable, such determination shall not automatically invalidate the remaining provisions.
+
+**14.2. Limited Modification.**
+
+Where legally permissible, an invalid or unenforceable provision shall be interpreted or limited to the minimum extent necessary to preserve its lawful intent.
+
+**14.3. Independent Provisions.**
+
+Each Article and subsection shall be construed independently to the extent reasonably possible.
+
+**14.4. No Waiver.**
+
+Failure by the Author to enforce any provision on a particular occasion shall not automatically constitute a permanent waiver of that provision or any other right.
+
+**14.5. Headings.**
+
+Article titles, headings, and numbering are included for organizational convenience and shall not independently alter the substantive interpretation of this Agreement.
+
+---
+
+## ARTICLE XV — ENTIRE AGREEMENT AND AMENDMENTS
+
+**15.1. Entire Agreement.**
+
+This License constitutes the principal statement of the licensing conditions governing the Software, subject to any separately applicable third-party licenses and mandatory legal requirements.
+
+**15.2. Amendments.**
+
+The Author may publish revised versions of this License for subsequent distributions of the Software.
+
+**15.3. Existing Grants.**
+
+Any modification to a subsequently published version of this License shall not automatically alter the terms applicable to copies already distributed under an earlier version, except where legally permissible and expressly agreed by the affected parties.
+
+**15.4. No Implied Obligations.**
+
+No additional payment, support obligation, maintenance commitment, warranty, or service-level obligation shall arise solely from the permissions granted under this Agreement.
+
+---
+
+## ARTICLE XVI — FINAL DECLARATION
+
+The Software is made available for broad public utilization, adaptation, improvement, and redistribution, subject to the provisions contained herein.
+
+The Author intends to permit the Software to be used freely without unnecessary restrictions on legitimate development, experimentation, learning, modification, or distribution.
+
+All Users are expected to exercise these permissions responsibly, respect applicable legal requirements, preserve the distinction between original and modified distributions, and observe the stated adult-only intended-use designation.
+
+Nothing in this Agreement shall be interpreted as authorizing unlawful conduct, overriding mandatory statutory protections, transferring third-party intellectual property, or establishing guarantees that are not expressly provided.
+
+**BY ACCESSING, DOWNLOADING, EXECUTING, MODIFYING, OR REDISTRIBUTING THE SOFTWARE, THE USER ACKNOWLEDGES THE TERMS AND CONDITIONS SET FORTH IN THIS AGREEMENT, SUBJECT TO APPLICABLE LAW.**
+
+---
+
+**END OF LICENSE**
+
+**CurrentDataRemovalFile**  
+Original Author: BenTheGreat101000  
+Copyright © 2026  
+License Designation: Custom Open Use License  
+Intended User Eligibility: 18 Years of Age or Older
