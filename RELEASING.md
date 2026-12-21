@@ -18,11 +18,11 @@ The release workflow checks the V3 launcher and required embedded application fi
 
 The release workflow runs automatically for tags matching `v*`.
 
-For a V3.0.0 release, review the exact commit, then create and push the tag:
+For a V4.0.0 release, review the exact commit, then create and push the tag:
 
 ```powershell
-$tag = 'v3.0.0'
-git tag -a $tag -m 'CurrentDataRemovalFile V3.0.0'
+$tag = 'v4.0.0'
+git tag -a $tag -m 'CurrentDataRemovalFile V4.0.0'
 git push origin $tag
 ```
 

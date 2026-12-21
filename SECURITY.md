@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The V3 launcher is the current primary distribution line. V1 and V2 are retained for historical reference and may not receive future fixes or security updates.
+The V4 launcher is the current primary distribution line. V1 and V2 are retained for historical reference and may not receive future fixes or security updates.
 
 ## Reporting a vulnerability
 

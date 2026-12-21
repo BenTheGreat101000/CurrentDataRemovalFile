@@ -13,13 +13,22 @@ The launcher contains an embedded application archive. Installation extracts the
 
 ## Current version
 
-### V3.0 - Current primary launcher
+### V4.0 - Current primary launcher
 
-`versions/V3.0 DataRemovalTracker-SelfContained.bat`
+`versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
 V1 and V2 are retained as historical versions.
 
 ## Features
+
+### V4 UX improvements
+- Responsive dashboard styling with a consistent visual system.
+- Light and dark appearance support based on system preference.
+- Clearer keyboard focus, button states, and reduced-motion support.
+- Automatic local server startup, readiness checks, and browser opening.
+- Python 3.12/3.13 selection with validation and dependency caching.
+- Persistent server logs and safer diagnostics.
+- A confirmed local server stop option that verifies the target process first.
 
 ### Application management
 - Install and repair the application.
@@ -44,7 +53,7 @@ V1 and V2 are retained as historical versions.
 ## Installation
 
 1. Open the [versions directory](versions/).
-2. Download `V3.0 DataRemovalTracker-SelfContained.bat`.
+2. Download `V4.0 DataRemovalTracker-SelfContained.bat`.
 3. Save the file on your Windows computer.
 4. Run the launcher.
 5. Select **INSTALL / REPAIR**.

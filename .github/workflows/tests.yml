@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           $requiredFiles = @(
-            "versions/V3.0 DataRemovalTracker-SelfContained.bat",
+            "versions/V4.0 DataRemovalTracker-SelfContained.bat",
             "README.md",
             "SECURITY.md",
             "CHANGELOG.md",
@@ -84,7 +84,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
+          $launcher = "versions/V4.0 DataRemovalTracker-SelfContained.bat"
 
           $lines = [IO.File]::ReadAllLines(
             (Resolve-Path -LiteralPath $launcher).Path
@@ -166,6 +166,13 @@ jobs:
             Write-Host "PASS: $file"
           }
 
+          $uxTemplates = @(Get-ChildItem -LiteralPath $app -Recurse -File | Where-Object { $_.Extension -in @(".html", ".htm", ".jinja", ".jinja2", ".j2") })
+          $uxVerified = $false
+          foreach ($template in $uxTemplates) {
+            if (Select-String -LiteralPath $template.FullName -SimpleMatch "dtr-v4-ux" -Quiet) { $uxVerified = $true; break }
+          }
+          if (-not $uxVerified) { throw "V4 dashboard UX stylesheet was not found in extracted application templates." }
+          Write-Host "PASS: V4 dashboard UX enhancement found."
           "DTR_VALIDATION_APP=$app" >> $env:GITHUB_ENV
 
       - name: Check Python source syntax
@@ -202,7 +209,7 @@ jobs:
       - name: Validate launcher size
         shell: pwsh
         run: |
-          $file = Get-Item "versions/V3.0 DataRemovalTracker-SelfContained.bat"
+          $file = Get-Item "versions/V4.0 DataRemovalTracker-SelfContained.bat"
 
           if ($file.Length -lt 1000) {
             throw "Launcher is unexpectedly small."

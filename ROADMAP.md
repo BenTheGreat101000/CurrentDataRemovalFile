@@ -4,7 +4,8 @@ This document records possible project priorities. It is a planning document, no
 
 ## Current foundation
 
-- [x] Self-contained V3 Windows launcher.
+- [x] Self-contained V3 Windows launcher (historical).
+- [x] V4 self-contained launcher and dashboard UX improvements.
 - [x] Embedded application archive validation.
 - [x] Automated Python syntax and application self-tests.
 - [x] Markdown linting and documentation link checking.

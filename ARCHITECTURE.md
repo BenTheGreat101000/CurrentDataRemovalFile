@@ -4,7 +4,7 @@
 
 CurrentDataRemovalFile distributes Data Removal Tracker through self-contained Windows batch launchers.
 
-The current primary launcher is `versions/V3.0 DataRemovalTracker-SelfContained.bat`. V1 and V2 remain available as historical versions.
+The current primary launcher is `versions/V4.0 DataRemovalTracker-SelfContained.bat`. V1 and V2 remain available as historical versions.
 
 ## Distribution model
 
@@ -57,3 +57,11 @@ The repository validation workflow checks the embedded archive, verifies require
 - Avoid unnecessary dependencies.
 - Keep documentation consistent with actual implementation.
 - Treat local data and backups as potentially sensitive.
+
+## V4 user experience
+
+V4 adds a responsive style layer to HTML/Jinja dashboard templates inside the embedded application package. The style layer provides shared layout, typography, controls, focus states, responsive tables, restrained transitions, dark-mode support, and reduced-motion handling.
+
+The launcher validates the local Python environment, prefers Python 3.12 and then 3.13, caches dependency installation by the requirements-file hash, starts the local server with persistent output and error logs, waits for the health endpoint, and opens the browser when the server is ready.
+
+These improvements do not imply that every external integration or application operation is offline.
