@@ -142,6 +142,27 @@ jobs:
           }
 
           Write-Host "All embedded Python source files passed compilation."
+          
+      - name: Install application dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check -r "$env:DTR_VALIDATION_APP/requirements.txt"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Application dependency installation failed."
+          }
+
+      - name: Run embedded application self-tests
+        shell: pwsh
+        run: |
+          python "$env:DTR_VALIDATION_APP/scripts/self_test_adapters.py"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Application self-tests failed."
+          }
+
+          Write-Host "Application self-tests passed."
+
 
       - name: Validate launcher size
         shell: pwsh
