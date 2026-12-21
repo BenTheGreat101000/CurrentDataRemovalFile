@@ -17,7 +17,7 @@ Users are encouraged to obtain the latest official release whenever possible.
 
 ### 2. Reporting a Vulnerability
 
-If you discover a potential security vulnerability, weakness, exploit, or other security-related defect, please report it responsibly.
+If you discover a potential security vulnerability, weakness, or security-related defect, please report it responsibly.
 
 Reports should include, where possible:
 
@@ -30,9 +30,9 @@ Reports should include, where possible:
 
 ### 3. Responsible Disclosure
 
-Please do not publicly disclose unpatched vulnerabilities or publish detailed exploitation instructions before the maintainer has had a reasonable opportunity to investigate.
+Please do not publicly disclose unpatched vulnerabilities before the maintainer has had a reasonable opportunity to investigate.
 
-If GitHub private vulnerability reporting is enabled for this repository, use the repository's Security tab to submit a confidential report.
+If GitHub private vulnerability reporting is enabled, use the repository's Security tab to submit a confidential report.
 
 Otherwise, contact the maintainer privately through an available GitHub contact method. Avoid including sensitive personal information in public issues.
 
@@ -65,6 +65,4 @@ Security-related improvements may be incorporated into future releases.
 
 Users should periodically check the repository's Releases section for updates.
 
----
-
-**End of Security Policy**
+## End of Security Policy
