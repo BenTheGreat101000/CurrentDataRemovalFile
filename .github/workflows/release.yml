@@ -1,4 +1,3 @@
-
 name: Automated Release
 
 on:
@@ -28,65 +27,42 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
-
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
             throw "Required launcher file was not found: $launcher"
           }
-
-          $file = Get-Item -LiteralPath $launcher
-
-          if ($file.Length -le 0) {
+          if ((Get-Item -LiteralPath $launcher).Length -le 0) {
             throw "The launcher file is empty."
           }
-
           Write-Host "Launcher verified."
-          Write-Host "File size: $($file.Length) bytes"
 
-      - name: Prepare Release Package
-        shell: pwsh
-        run: |
-<CodeBlock language="yaml" editable>
       - name: Prepare Release Package
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-
           $version = if ("${{ github.ref_type }}" -eq "tag") {
             "${{ github.ref_name }}"
           } else {
             "manual-${{ github.run_number }}"
           }
-
           $package = "CurrentDataRemovalFile-$version"
           $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
           $releaseLauncher = "release/DataRemovalTracker-SelfContained.bat"
-
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
-
-          Copy-Item `
-            -LiteralPath $launcher `
-            -Destination $releaseLauncher
-
-          Compress-Archive `
-            -LiteralPath $releaseLauncher `
-            -DestinationPath "$package.zip" `
-            -CompressionLevel Optimal
-
+          Copy-Item -LiteralPath $launcher -Destination $releaseLauncher
+          Compress-Archive -LiteralPath $releaseLauncher -DestinationPath "$package.zip" -CompressionLevel Optimal
           $zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
           $batHash = (Get-FileHash $releaseLauncher -Algorithm SHA256).Hash
-
           @(
             "$zipHash  $package.zip"
             "$batHash  DataRemovalTracker-SelfContained.bat"
           ) | Set-Content -Path "SHA256SUMS.txt" -Encoding ascii
-
           Write-Host "Release package prepared: $package.zip"
+
       - name: Upload Manual Release Artifact
         if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v6
         with:
           name: CurrentDataRemovalFile-manual-${{ github.run_number }}
-```yaml
           path: |
             CurrentDataRemovalFile-manual-${{ github.run_number }}.zip
             SHA256SUMS.txt
@@ -99,19 +75,14 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-
           $version = "${{ github.ref_name }}"
           $package = "CurrentDataRemovalFile-$version"
-
           gh release create $version `
             "$package.zip" `
             "release/DataRemovalTracker-SelfContained.bat" `
             "SHA256SUMS.txt" `
             --title "CurrentDataRemovalFile $version" `
             --generate-notes
-
           if ($LASTEXITCODE -ne 0) {
             throw "GitHub Release creation failed."
           }
-
-          Write-Host "Release published successfully."

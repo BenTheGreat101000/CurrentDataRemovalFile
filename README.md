@@ -107,7 +107,6 @@ The repair process also attempts to preserve existing application data and creat
 
 Users should maintain independent backups of important information.
 
-
 ## Privacy and Data Handling
 
 CurrentDataRemovalFile is intended for adult users aged **18 years or older**.
@@ -120,6 +119,7 @@ Users should review the application's actual behavior, applicable provider priva
 
 The existence of a local dashboard does not establish that every application operation is entirely offline.
 
+```text
 CurrentDataRemovalFile/
 │
 ├── versions/
@@ -157,7 +157,7 @@ CurrentDataRemovalFile/
         ├── release.yml
         ├── link-check.yml
         └── markdown-lint.yml
-
+```
 
 ## Troubleshooting
 
