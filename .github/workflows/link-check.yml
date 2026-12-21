@@ -1,36 +1,38 @@
-name: Documentation Link Check
+<WritingBlock id="84220" variant="document">name: Documentation Link Check
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+push:
+branches:
+- main
+pull_request:
+branches:
+- main
+workflow_dispatch:
 
 permissions:
-  contents: read
+contents: read
 
 jobs:
-  link-check:
-    name: Check documentation links
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+link-check:
+name: Check documentation links
+runs-on: ubuntu-latest
 
-      - name: Check documentation links
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: >-
-            --verbose
-            --no-progress
-            --accept 200,204,206,301,302,307,308
-            README.md
-            SECURITY.md
-            CHANGELOG.md
-            CONTRIBUTING.md
-            SUPPORT.md
-            ARCHITECTURE.md
-          fail: true
+steps:
+- name: Check out repository
+uses: actions/checkout@v4
+
+- name: Check documentation links
+uses: lycheeverse/lychee-action@v2
+with:
+args: >-
+--verbose
+--no-progress
+--accept 200,204,206,301,302,307,308
+README.md
+SECURITY.md
+CHANGELOG.md
+CONTRIBUTING.md
+SUPPORT.md
+ARCHITECTURE.md
+LICENSE-SUMMARY.md
+fail: true</WritingBlock>
