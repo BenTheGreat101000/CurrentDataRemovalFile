@@ -65,27 +65,18 @@ A working internet connection may be required to install Python dependencies and
 
 ## Installation
 
-1. Download the newest version of `DataRemovalTracker-SelfContained.bat` from this repository.
-2. Save it somewhere accessible on your Windows computer.
-3. Run the BAT file.
-4. Select **INSTALL / REPAIR** from the menu.
-5. Allow the installation process to complete.
-6. Return to the menu and select **LAUNCH APPLICATION**.
+1. Open the `versions/` directory.
+2. Download `v2.0 DataRemovalTracker-SelfContained.bat`.
+3. Save it somewhere accessible on your Windows computer.
+4. Run the BAT file.
+5. Select **INSTALL / REPAIR** from the menu.
+6. Allow the installation process to complete.
+7. Return to the menu and select **LAUNCH APPLICATION**.
 
 The launcher installs the application under:
 
 ```text
-%USERPROFILE%\Documents\DataRemovalTracker-Backups\
-```
-
-Its main application directory is:
-
-```text
-%USERPROFILE%\Documents\DataRemovalTracker-Backups\app\
-```
-
-The Python virtual environment is maintained separately within the same installation directory.
-
+%LOCALAPPDATA%\DataRemovalTracker\
 ## Launcher Menu
 
 | Option | Function |
