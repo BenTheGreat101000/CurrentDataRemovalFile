@@ -190,7 +190,7 @@ foreach ($file in $requiredAppFiles) {
       - name: Validate launcher size
         shell: pwsh
         run: |
-          $file = Get-Item "DataRemovalTracker-SelfContained.bat"
+          $file = Get-Item "versions/v2.0 DataRemovalTracker-SelfContained.bat"
 
           if ($file.Length -lt 1000) {
             throw "Launcher is unexpectedly small."
