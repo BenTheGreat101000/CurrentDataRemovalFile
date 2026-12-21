@@ -1,4 +1,4 @@
-<WritingBlock id="62113" variant="standard">name: Documentation Link Check
+name: Documentation Link Check
 
 on:
   push:
@@ -18,61 +18,21 @@ jobs:
     name: Check Documentation Links
     runs-on: ubuntu-latest
 
-steps:
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-- name: Check out repository
-uses: actions/checkout@v4
-
-- name: Check links
-uses: lycheeverse/lychee-action@v2
-with:
-args: >-
---verbose
---no-progress
---accept 200,204,206,301,302,307,308
-README.md
-SECURITY.md
-CHANGELOG.md
-CONTRIBUTING.md
-SUPPORT.md
-ARCHITECTURE.md
-fail: true</WritingBlock>
-
-.github/workflows/codeql.yml
-
-CodeQL does not directly analyze Windows batch files. This workflow scans supported GitHub Actions workflow code, not the BAT application's internal logic.
-
-<WritingBlock id="62114" variant="standard">name: CodeQL Security Analysis
-
-on:
-  push:
-    branches:
-      - main
-      - master
-  pull_request:
-  schedule:
-    - cron: "30 7 * * 1"
-  workflow_dispatch:
-
-permissions:
-  actions: read
-  contents: read
-  security-events: write
-
-jobs:
-  analyze:
-    name: Analyze GitHub Actions
-    runs-on: ubuntu-latest
-
-steps:
-
-- name: Check out repository
-uses: actions/checkout@v4
-
-- name: Initialize CodeQL
-uses: github/codeql-action/init@v3
-with:
-languages: actions
-
-- name: Perform CodeQL analysis
-uses: github/codeql-action/analyze@v3</WritingBlock>
+      - name: Check documentation links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --accept 200,204,206,301,302,307,308
+            README.md
+            SECURITY.md
+            CHANGELOG.md
+            CONTRIBUTING.md
+            SUPPORT.md
+            ARCHITECTURE.md
+        fail: true
