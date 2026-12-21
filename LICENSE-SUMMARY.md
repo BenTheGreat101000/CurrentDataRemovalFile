@@ -1,4 +1,4 @@
-The following license is an incomplete version that does not include everything, for the full thing go to the full license
+The following license is an incomplete version that does not include everything, for the full thing go to the LICENSE
 # LICENSE
 
 **CurrentDataRemovalFile — Open Use License**
