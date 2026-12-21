@@ -29,7 +29,7 @@ jobs:
         shell: pwsh
         run: |
           $requiredFiles = @(
-            "DataRemovalTracker-SelfContained.bat",
+            "versions/v2.0 DataRemovalTracker-SelfContained.bat",
             "README.md",
             "SECURITY.md",
             "CHANGELOG.md",
