@@ -1,0 +1,32 @@
+# Default text behavior
+* text=auto
+
+# Windows batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Documentation
+*.md text eol=lf
+
+# Configuration
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+
+# Scripts
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.js text eol=lf
+
+# Binary files
+*.zip binary
+*.exe binary
+*.dll binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
