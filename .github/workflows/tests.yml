@@ -13,22 +13,31 @@ permissions:
 
 jobs:
   validate:
-    name: Validate repository files
+    name: Validate repository and embedded application
     runs-on: windows-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate required files
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Validate required repository files
         shell: pwsh
         run: |
           $requiredFiles = @(
             "DataRemovalTracker-SelfContained.bat",
             "README.md",
             "SECURITY.md",
-            "Full LICENSE",
-            "Simplified License"
+            "CHANGELOG.md",
+            "CONTRIBUTING.md",
+            "SUPPORT.md",
+            "ARCHITECTURE.md",
+            "LICENSE",
+            "LICENSE-SUMMARY.md"
           )
 
           $failed = $false
@@ -55,35 +64,92 @@ jobs:
             exit 1
           }
 
-      - name: Check launcher file size
+      - name: Extract and validate embedded application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $launcher = "DataRemovalTracker-SelfContained.bat"
+          $lines = Get-Content -LiteralPath $launcher
+
+          $marker = [Array]::IndexOf(
+            $lines,
+            ":__DTR_EMBEDDED_ZIP__"
+          )
+
+          if ($marker -lt 0) {
+            throw "Embedded archive marker was not found."
+          }
+
+          if ($marker -ge ($lines.Length - 1)) {
+            throw "Embedded archive data is missing."
+          }
+
+          $encoded = ($lines[($marker + 1)..($lines.Length - 1)] -join "")
+
+          try {
+            $bytes = [Convert]::FromBase64String($encoded)
+          }
+          catch {
+            throw "Embedded archive contains invalid Base64 data."
+          }
+
+          if ($bytes.Length -lt 10000) {
+            throw "Embedded archive is unexpectedly small."
+          }
+
+          $temp = Join-Path $env:RUNNER_TEMP "dtr-validation"
+          $zip = Join-Path $env:RUNNER_TEMP "dtr-validation.zip"
+
+          if (Test-Path $temp) {
+            Remove-Item $temp -Recurse -Force
+          }
+
+          [IO.File]::WriteAllBytes($zip, $bytes)
+
+          Expand-Archive `
+            -LiteralPath $zip `
+            -DestinationPath $temp `
+            -Force
+
+          $app = Join-Path $temp "data_removal_tracker"
+
+          $requiredAppFiles = @(
+            "main.py",
+            "requirements.txt",
+            "scripts/self_test_adapters.py"
+          )
+
+          foreach ($file in $requiredAppFiles) {
+            $path = Join-Path $app $file
+
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Embedded application is missing: $file"
+            }
+
+            Write-Host "PASS: Embedded application contains $file"
+          }
+
+          "DTR_VALIDATION_APP=$app" >> $env:GITHUB_ENV
+
+      - name: Check Python source syntax
+        shell: pwsh
+        run: |
+          python -m compileall -q "$env:DTR_VALIDATION_APP"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Python source syntax validation failed."
+          }
+
+          Write-Host "All embedded Python source files passed compilation."
+
+      - name: Validate launcher size
         shell: pwsh
         run: |
           $file = Get-Item "DataRemovalTracker-SelfContained.bat"
 
           if ($file.Length -lt 1000) {
-            Write-Error "Launcher is unexpectedly small."
-            exit 1
+            throw "Launcher is unexpectedly small."
           }
 
           Write-Host "Launcher size: $($file.Length) bytes"
-
-      - name: Check documentation files
-        shell: pwsh
-        run: |
-          $documentation = @(
-            "README.md",
-            "SECURITY.md",
-            "CHANGELOG.md",
-            "CONTRIBUTING.md",
-            "SUPPORT.md",
-            "ARCHITECTURE.md"
-          )
-
-          foreach ($file in $documentation) {
-            if (Test-Path -LiteralPath $file) {
-              Write-Host "PASS: $file"
-            }
-            else {
-              Write-Host "INFO: Optional documentation not present: $file"
-            }
-          }
