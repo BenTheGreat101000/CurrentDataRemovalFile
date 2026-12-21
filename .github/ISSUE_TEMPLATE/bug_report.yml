@@ -1,0 +1,63 @@
+name: Bug Report
+description: Report a problem with Data Removal Tracker.
+title: "[BUG] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report reproducible problems here.
+        Do not include passwords, tokens, or private personal information.
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: Clearly explain what went wrong.
+      placeholder: Describe the problem...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. Observe...
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11...
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error messages
+      description: Remove personal information and secrets before posting.
+    validations:
+      required: false
