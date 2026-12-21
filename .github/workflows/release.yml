@@ -23,13 +23,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v6
 
-      - name: Verify V3 Launcher and Embedded Application
+      - name: Verify V4 Launcher and Embedded Application
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           $launcher = "versions/V4.0 DataRemovalTracker-SelfContained.bat"
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
-            throw "Required V3 launcher was not found."
+            throw "Required V4 launcher was not found."
           }
           $lines = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $launcher).Path)
           $payload = @(
@@ -48,7 +48,7 @@ jobs:
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $archive = [IO.Compression.ZipFile]::OpenRead($zip)
           try {
-            $entries = @($archive.Entries | ForEach-Object { $_.FullName })
+            $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
             foreach ($required in @(
               "data_removal_tracker/main.py",
               "data_removal_tracker/requirements.txt",
@@ -60,7 +60,7 @@ jobs:
             }
           }
           finally { $archive.Dispose() }
-          Write-Host "V3 launcher and embedded application validated."
+          Write-Host "V4 launcher and embedded application validated."
 
       - name: Embedded Application and UX Verification
         shell: pwsh

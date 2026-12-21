@@ -12,7 +12,7 @@ This guide describes the repository's GitHub Actions release process.
 6. Push the intended commit to `main`.
 7. Confirm Repository Validation, Markdown Lint, Documentation Link Check, and CodeQL pass.
 
-The release workflow checks the V3 launcher and required embedded application files before packaging.
+The release workflow checks the V4 launcher, embedded application files, and dashboard UX marker before packaging.
 
 ## Official tagged release
 

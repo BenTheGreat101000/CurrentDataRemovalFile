@@ -17,7 +17,7 @@ The launcher contains an embedded application archive. Installation extracts the
 
 `versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
-V1 and V2 are retained as historical versions.
+V1, V2, and V3 are retained as historical versions.
 
 ## Features
 
@@ -82,7 +82,7 @@ The documented default directories are:
 | Chromium | Browser automation engine |
 | PowerShell | Launcher maintenance and setup |
 
-The launcher attempts to locate Python using `py -3`, then falls back to `python`.
+V4 prefers a verified Python 3.12 installation, then Python 3.13. It checks the selected interpreter before creating the virtual environment.
 
 An internet connection may be needed to install Python dependencies and Chromium.
 
@@ -99,7 +99,8 @@ CurrentDataRemovalFile/
 |-- versions/
 |   |-- V1.0 DataRemovalTracker-SelfContained.bat
 |   |-- v2.0 DataRemovalTracker-SelfContained.bat
-|   `-- V3.0 DataRemovalTracker-SelfContained.bat
+|   |-- V3.0 DataRemovalTracker-SelfContained.bat
+|   `-- V4.0 DataRemovalTracker-SelfContained.bat
 |-- .github/
 |   |-- ISSUE_TEMPLATE/
 |   `-- workflows/

@@ -66,19 +66,20 @@ jobs:
           $changelog = Get-Content -Raw CHANGELOG.md
           $architecture = Get-Content -Raw ARCHITECTURE.md
           $citation = Get-Content -Raw CITATION.cff
-          if ($readme -notmatch 'V3\.0 DataRemovalTracker-SelfContained\.bat') {
-            throw "README does not identify the current V3 launcher."
+
+          if ($readme -notmatch 'versions/V4\.0 DataRemovalTracker-SelfContained\.bat') {
+            throw "README does not identify the current V4 launcher."
           }
-          if ($changelog -notmatch '(?m)^## \[3\.0\.0\]') {
-            throw "Changelog is missing the V3.0.0 entry."
+          if ($changelog -notmatch '(?m)^## \[4\.0\.0\]') {
+            throw "Changelog is missing the V4.0.0 entry."
           }
-          if ($architecture -notmatch 'versions/V3\.0 DataRemovalTracker-SelfContained\.bat') {
-            throw "Architecture documentation does not identify the current launcher."
+          if ($architecture -notmatch 'versions/V4\.0 DataRemovalTracker-SelfContained\.bat') {
+            throw "Architecture documentation does not identify the current V4 launcher."
           }
-          if ($citation -notmatch 'version: "3\.0\.0"') {
-            throw "Citation metadata version does not match V3.0.0."
+          if ($citation -notmatch '(?m)^version:\s*"?4\.0\.0"?\s*$') {
+            throw "Citation metadata version does not match V4.0.0."
           }
-          Write-Host "Documentation and citation metadata validated."
+          Write-Host "V4 documentation and citation metadata validated."
       - name: Extract and validate embedded application
         shell: pwsh
         run: |
