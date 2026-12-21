@@ -1,7 +1,8 @@
-The following license is an incomplete version that does not include everything, for the full thing go to the LICENSE
-# LICENSE
+# License Summary
 
-**CurrentDataRemovalFile — Open Use License**
+The following license is an incomplete version that does not include everything. For the full license, see [LICENSE](LICENSE).
+
+## CurrentDataRemovalFile — Open Use License
 
 Copyright © 2026 BenTheGreat101000. All Rights Reserved Except as Licensed Below.
 
