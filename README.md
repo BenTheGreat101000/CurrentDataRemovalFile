@@ -13,8 +13,7 @@ The launcher contains an embedded application archive. Installation extracts the
 
 ## Current version
 
-**V4.0 â€” current primary launcher**
-
+### V4.0 â€” Current primary launcher
 `versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
 V1, V2, and V3 remain in the repository as historical launchers. They are not the recommended current version.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. V4 is the current primary distribution; V1, V2, and V3 are retained as historical launchers.
+CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. V4 is the current primary distribution; V1, V2, and V3 are retained as historical launchers. The current primary launcher file is `versions/V4.0 DataRemovalTracker-SelfContained.bat`.
 
 ## Repository layout
 
