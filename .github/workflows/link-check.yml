@@ -4,20 +4,18 @@ on:
   push:
     branches:
       - main
-      - master
   pull_request:
+    branches:
+      - main
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * 1"
 
 permissions:
   contents: read
 
 jobs:
-  links:
-    name: Check Documentation Links
+  link-check:
+    name: Check documentation links
     runs-on: ubuntu-latest
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -35,4 +33,4 @@ jobs:
             CONTRIBUTING.md
             SUPPORT.md
             ARCHITECTURE.md
-        fail: true
+          fail: true
