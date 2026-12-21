@@ -217,11 +217,37 @@ echo.
 pause
 goto MENU
 
+
 :BACKUP
 cls
 echo.
 echo   [ BACK UP LOCAL DATA ]
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$data=Join-Path $env:DTR_APP 'data'; if(!(Test-Path $data)){Write-Host 'No application data folder exists yet.'; exit 0}; $dest=Join-Path $env:DTR_HOME ('data-backup-'+(Get-Date -Format 'yyyyMMdd-HHmmss')); Copy-Item $data $dest -Recurse -Force; Write-Host ('Backup created: '+$dest) -ForegroundColor Green; Add-Content -LiteralPath $env:DTR_LOG -Value ('['+(Get-Date)+'] Data backup created: '+$dest)"
+echo   ------------------------------------------------------------------------
+
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+"$ErrorActionPreference='Stop'; ^
+$home=$env:DTR_HOME; ^
+$app=$env:DTR_APP; ^
+$stamp=Get-Date -Format 'yyyyMMdd-HHmmss'; ^
+$dest=Join-Path $home ('data-backup-'+$stamp); ^
+New-Item -ItemType Directory -Force -Path $dest | Out-Null; ^
+$copied=$false; ^
+$data=Join-Path $app 'data'; ^
+$db=Join-Path $app 'data_removal_tracker.db'; ^
+if(Test-Path -LiteralPath $data -PathType Container){Copy-Item -LiteralPath $data -Destination (Join-Path $dest 'data') -Recurse -Force; $copied=$true}; ^
+if(Test-Path -LiteralPath $db -PathType Leaf){Copy-Item -LiteralPath $db -Destination $dest -Force; $copied=$true}; ^
+if(!$copied){Remove-Item -LiteralPath $dest -Recurse -Force; Write-Host 'No application data or database was found.'; exit 0}; ^
+Write-Host ('Backup created: '+$dest) -ForegroundColor Green; ^
+Add-Content -LiteralPath $env:DTR_LOG -Value ('['+(Get-Date)+'] Complete data backup created: '+$dest)"
+
+if errorlevel 1 (
+    echo.
+    echo   [ERROR] Backup creation failed.
+) else (
+    echo.
+    echo   [SUCCESS] Backup operation finished.
+)
+
 pause
 goto MENU
 
