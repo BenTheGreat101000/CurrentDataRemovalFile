@@ -105,33 +105,55 @@ if errorlevel 1 (
 )
 exit /b 0
 
+
 :LAUNCH
 cls
 echo.
 echo   [ LAUNCHING DATA REMOVAL TRACKER ]
 echo   ------------------------------------------------------------------------
+
 if not exist "%DTR_APP%\main.py" (
-  echo   Application is not installed. Run INSTALL / REPAIR first.
-  pause
-  goto MENU
+    echo   Application is not installed. Run INSTALL / REPAIR first.
+    pause
+    goto MENU
 )
+
 if not exist "%DTR_VENV%\Scripts\python.exe" (
-  echo   Python environment is missing. Preparing it now...
-  call :SETUPPY
-  if errorlevel 1 (pause & goto MENU)
+    echo   Python environment is missing. Preparing it now...
+    call :SETUPPY
+    if errorlevel 1 (
+        echo.
+        echo   [ERROR] Python setup failed.
+        pause
+        goto MENU
+    )
 )
-echo   Starting local service at http://127.0.0.1:8765
-echo   Press Ctrl+C in the server window to stop the application.
+
+echo   Starting local application server...
+
+start "Data Removal Tracker Server" /D "%DTR_APP%" "%DTR_VENV%\Scripts\python.exe" "%DTR_APP%\main.py"
+
+echo   Waiting for the dashboard to become available...
+
+powershell -NoProfile -Command "$deadline=(Get-Date).AddSeconds(30); do { if (Test-NetConnection -ComputerName 127.0.0.1 -Port 8765 -InformationLevel Quiet -WarningAction SilentlyContinue) { exit 0 }; Start-Sleep -Milliseconds 500 } while ((Get-Date) -lt $deadline); exit 1"
+
+if errorlevel 1 (
+    echo.
+    echo   [ERROR] The dashboard did not become available within 30 seconds.
+    echo   Check the server window and launcher log.
+    pause
+    goto MENU
+)
+
 echo.
-start "Data Removal Tracker Dashboard" "http://127.0.0.1:8765"
-pushd "%DTR_APP%"
-"%DTR_VENV%\Scripts\python.exe" main.py
-set "RC=%ERRORLEVEL%"
-popd
+echo   [SUCCESS] Dashboard is responding.
+start "" "http://127.0.0.1:8765"
+
 echo.
-echo   Application process ended with exit code %RC%.
+echo   The application is running in its separate server window.
 pause
 goto MENU
+
 
 :TESTS
 cls
