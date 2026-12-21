@@ -26,7 +26,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
+          $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
             throw "Required launcher file was not found: $launcher"
           }
@@ -45,7 +45,7 @@ jobs:
             "manual-${{ github.run_number }}"
           }
           $package = "CurrentDataRemovalFile-$version"
-          $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
+          $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
           $releaseLauncher = "release/DataRemovalTracker-SelfContained.bat"
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
           Copy-Item -LiteralPath $launcher -Destination $releaseLauncher

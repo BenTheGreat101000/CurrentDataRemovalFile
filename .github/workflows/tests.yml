@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           $requiredFiles = @(
-            "versions/v2.0 DataRemovalTracker-SelfContained.bat",
+            "versions/V3.0 DataRemovalTracker-SelfContained.bat",
             "README.md",
             "SECURITY.md",
             "CHANGELOG.md",
@@ -60,7 +60,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $launcher = "versions/v2.0 DataRemovalTracker-SelfContained.bat"
+          $launcher = "versions/V3.0 DataRemovalTracker-SelfContained.bat"
 
           $lines = [IO.File]::ReadAllLines(
             (Resolve-Path -LiteralPath $launcher).Path
@@ -178,7 +178,7 @@ jobs:
       - name: Validate launcher size
         shell: pwsh
         run: |
-          $file = Get-Item "versions/v2.0 DataRemovalTracker-SelfContained.bat"
+          $file = Get-Item "versions/V3.0 DataRemovalTracker-SelfContained.bat"
 
           if ($file.Length -lt 1000) {
             throw "Launcher is unexpectedly small."

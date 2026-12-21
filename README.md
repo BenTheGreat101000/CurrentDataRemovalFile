@@ -38,6 +38,13 @@ The project is designed to simplify application management while keeping the lau
 - Open the local data directory.
 - Create dated local data backups.
 
+### V3 Launcher Improvements
+
+- Animated startup indicator and redesigned console menu.
+- System information and built-in diagnostics screens.
+- Preserves the embedded application archive and local installation model.
+- Retains V1 and V2 as historical downloads.
+
 ### Self-Contained Distribution
 
 - Application archive embedded directly inside the BAT file.
@@ -50,7 +57,7 @@ The project is designed to simplify application management while keeping the lau
 ## Requirements
 
 | Component | Purpose |
-|---|---|
+| --- | --- |
 | Windows | Operating environment |
 | Python 3 | Runs the application |
 | pip | Installs Python dependencies |
@@ -66,7 +73,7 @@ A working internet connection may be required to install Python dependencies and
 ## Installation
 
 1. Open the `versions/` directory.
-2. Download `v2.0 DataRemovalTracker-SelfContained.bat`.
+2. Download `V3.0 DataRemovalTracker-SelfContained.bat`.
 3. Save it somewhere accessible on your Windows computer.
 4. Run the BAT file.
 5. Select **INSTALL / REPAIR** from the menu.
@@ -124,7 +131,8 @@ CurrentDataRemovalFile/
 │
 ├── versions/
 │   ├── V1.0 DataRemovalTracker-SelfContained.bat
-│   └── v2.0 DataRemovalTracker-SelfContained.bat
+│   ├── v2.0 DataRemovalTracker-SelfContained.bat
+│   └── V3.0 DataRemovalTracker-SelfContained.bat
 │
 ├── LICENSE
 ├── LICENSE-SUMMARY.md

@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.0.0] - 2026-12-21
+
+### Added
+- Animated launcher startup indicator.
+- Redesigned V3 console menu and clearer application status.
+- Built-in diagnostics for application files, Python setup, and local health.
+- System information screen.
+- V3 self-contained launcher release.
+
+### Preserved
+- Embedded application archive.
+- Existing local installation and data locations.
+- V1 and V2 historical launcher files.
+
 All notable changes to Data Removal Tracker are documented here.
 
 This project uses a changelog to record improvements, bug fixes, and important changes.
