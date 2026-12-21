@@ -1,0 +1,89 @@
+name: Repository Validation
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository files
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required files
+        shell: pwsh
+        run: |
+          $requiredFiles = @(
+            "DataRemovalTracker-SelfContained.bat",
+            "README.md",
+            "SECURITY.md",
+            "Full LICENSE",
+            "Simplified License"
+          )
+
+          $failed = $false
+
+          foreach ($file in $requiredFiles) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              Write-Error "Missing required file: $file"
+              $failed = $true
+              continue
+            }
+
+            $item = Get-Item -LiteralPath $file
+
+            if ($item.Length -eq 0) {
+              Write-Error "File is empty: $file"
+              $failed = $true
+            }
+            else {
+              Write-Host "PASS: $file ($($item.Length) bytes)"
+            }
+          }
+
+          if ($failed) {
+            exit 1
+          }
+
+      - name: Check launcher file size
+        shell: pwsh
+        run: |
+          $file = Get-Item "DataRemovalTracker-SelfContained.bat"
+
+          if ($file.Length -lt 1000) {
+            Write-Error "Launcher is unexpectedly small."
+            exit 1
+          }
+
+          Write-Host "Launcher size: $($file.Length) bytes"
+
+      - name: Check documentation files
+        shell: pwsh
+        run: |
+          $documentation = @(
+            "README.md",
+            "SECURITY.md",
+            "CHANGELOG.md",
+            "CONTRIBUTING.md",
+            "SUPPORT.md",
+            "ARCHITECTURE.md"
+          )
+
+          foreach ($file in $documentation) {
+            if (Test-Path -LiteralPath $file) {
+              Write-Host "PASS: $file"
+            }
+            else {
+              Write-Host "INFO: Optional documentation not present: $file"
+            }
+          }
