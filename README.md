@@ -80,13 +80,13 @@ A working internet connection may be required to install Python dependencies and
 The launcher installs the application under:
 
 ```text
-%LOCALAPPDATA%\DataRemovalTracker\
+%USERPROFILE%\Documents\DataRemovalTracker-Backups\
 ```
 
 Its main application directory is:
 
 ```text
-%LOCALAPPDATA%\DataRemovalTracker\app\
+%USERPROFILE%\Documents\DataRemovalTracker-Backups\app\
 ```
 
 The Python virtual environment is maintained separately within the same installation directory.
@@ -113,7 +113,7 @@ Backups are stored within the installation directory using timestamped folder na
 Example:
 
 ```text
-%LOCALAPPDATA%\DataRemovalTracker\
+%USERPROFILE%\Documents\DataRemovalTracker-Backups\
     data-backup-YYYYMMDD-HHMMSS\
 ```
 
