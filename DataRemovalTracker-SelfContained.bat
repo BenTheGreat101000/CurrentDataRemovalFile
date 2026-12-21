@@ -56,7 +56,60 @@ echo   ------------------------------------------------------------------------
 echo   The application source is embedded in this BAT. GitHub is not contacted.
 echo   Existing user data is preserved during a repair where possible.
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $bat=$env:BAT_SELF; $home=$env:DTR_HOME; $app=Join-Path $home 'app'; $stage=Join-Path $home 'stage'; $backup=Join-Path $home ('backup-'+(Get-Date -Format 'yyyyMMdd-HHmmss')); New-Item -ItemType Directory -Force -Path $home | Out-Null; $lines=Get-Content -LiteralPath $bat; $mark=[Array]::IndexOf($lines,':__DTR_EMBEDDED_ZIP__'); if($mark -lt 0){throw 'Embedded archive marker not found.'}; $b64=($lines[($mark+1)..($lines.Length-1)] -join ''); $bytes=[Convert]::FromBase64String($b64); $zip=Join-Path $home 'bundled-source.zip'; [IO.File]::WriteAllBytes($zip,$bytes); if((Get-Item $zip).Length -lt 10000){throw 'Embedded archive validation failed.'}; if(Test-Path $stage){Remove-Item $stage -Recurse -Force}; New-Item -ItemType Directory -Force -Path $stage | Out-Null; Expand-Archive -LiteralPath $zip -DestinationPath $stage -Force; $src=Join-Path $stage 'data_removal_tracker'; if(!(Test-Path (Join-Path $src 'main.py'))){throw 'Archive does not contain the expected application entry point.'}; if(Test-Path $app){ if(Test-Path (Join-Path $app 'data')){Copy-Item (Join-Path $app 'data') (Join-Path $src 'data') -Recurse -Force}; if(Test-Path (Join-Path $app 'data_removal_tracker.db')){Copy-Item (Join-Path $app 'data_removal_tracker.db') $src -Force}; Move-Item $app $backup -Force }; Move-Item $src $app -Force; Remove-Item $stage -Recurse -Force; Add-Content -LiteralPath $env:DTR_LOG -Value ('['+(Get-Date)+'] Embedded application installed. Backup: '+$backup); Write-Host 'Application files installed from embedded archive.' -ForegroundColor Green; Write-Host ('Backup: '+$backup);"
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+"$ErrorActionPreference = 'Stop'; ^
+$home = $env:DTR_HOME; ^
+$app = $env:DTR_APP; ^
+$bat = $env:BAT_SELF; ^
+$stage = Join-Path $home 'stage'; ^
+$backup = Join-Path $home ('backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss')); ^
+$zip = Join-Path $home 'bundled-source.zip'; ^
+New-Item -ItemType Directory -Force -Path $home | Out-Null; ^
+try { ^
+    $lines = Get-Content -LiteralPath $bat; ^
+    $mark = [Array]::IndexOf($lines, ':__DTR_EMBEDDED_ZIP__'); ^
+    if ($mark -lt 0 -or $mark -ge ($lines.Length - 1)) { throw 'Embedded archive marker or data is missing.' }; ^
+    $b64 = ($lines[($mark + 1)..($lines.Length - 1)] -join ''); ^
+    $bytes = [Convert]::FromBase64String($b64); ^
+    if ($bytes.Length -lt 10000) { throw 'Embedded archive is unexpectedly small.' }; ^
+    [IO.File]::WriteAllBytes($zip, $bytes); ^
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }; ^
+    New-Item -ItemType Directory -Force -Path $stage | Out-Null; ^
+    Expand-Archive -LiteralPath $zip -DestinationPath $stage -Force; ^
+    $src = Join-Path $stage 'data_removal_tracker'; ^
+    foreach ($required in @('main.py', 'requirements.txt', 'scripts/self_test_adapters.py')) { ^
+        if (-not (Test-Path -LiteralPath (Join-Path $src $required) -PathType Leaf)) { throw ('Required application file is missing: ' + $required) } ^
+    }; ^
+    if (Test-Path -LiteralPath $app) { ^
+        $oldData = Join-Path $app 'data'; ^
+        $newData = Join-Path $src 'data'; ^
+        if (Test-Path -LiteralPath $oldData -PathType Container) { ^
+            if (Test-Path -LiteralPath $newData) { Remove-Item -LiteralPath $newData -Recurse -Force }; ^
+            Copy-Item -LiteralPath $oldData -Destination $newData -Recurse -Force ^
+        }; ^
+        $oldDb = Join-Path $app 'data_removal_tracker.db'; ^
+        if (Test-Path -LiteralPath $oldDb -PathType Leaf) { Copy-Item -LiteralPath $oldDb -Destination $src -Force }; ^
+        Move-Item -LiteralPath $app -Destination $backup -Force; ^
+        try { ^
+            Move-Item -LiteralPath $src -Destination $app -Force ^
+        } catch { ^
+            if (Test-Path -LiteralPath $app) { Remove-Item -LiteralPath $app -Recurse -Force }; ^
+            if (Test-Path -LiteralPath $backup) { Move-Item -LiteralPath $backup -Destination $app -Force }; ^
+            throw ^
+        } ^
+    } else { ^
+        Move-Item -LiteralPath $src -Destination $app -Force ^
+    }; ^
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $env:DTR_LOG) | Out-Null; ^
+    Add-Content -LiteralPath $env:DTR_LOG -Value ('[' + (Get-Date) + '] Embedded application installed successfully. Previous installation backup: ' + $backup); ^
+    Write-Host 'Application installed successfully from the embedded archive.' -ForegroundColor Green; ^
+    if (Test-Path -LiteralPath $backup) { Write-Host ('Previous installation backup: ' + $backup) } ^
+} catch { ^
+    Write-Error ('INSTALLATION FAILED: ' + $_.Exception.Message); ^
+    exit 1 ^
+} finally { ^
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue } ^
+}" "$ErrorActionPreference='Stop'; $bat=$env:BAT_SELF; $home=$env:DTR_HOME; $app=Join-Path $home 'app'; $stage=Join-Path $home 'stage'; $backup=Join-Path $home ('backup-'+(Get-Date -Format 'yyyyMMdd-HHmmss')); New-Item -ItemType Directory -Force -Path $home | Out-Null; $lines=Get-Content -LiteralPath $bat; $mark=[Array]::IndexOf($lines,':__DTR_EMBEDDED_ZIP__'); if($mark -lt 0){throw 'Embedded archive marker not found.'}; $b64=($lines[($mark+1)..($lines.Length-1)] -join ''); $bytes=[Convert]::FromBase64String($b64); $zip=Join-Path $home 'bundled-source.zip'; [IO.File]::WriteAllBytes($zip,$bytes); if((Get-Item $zip).Length -lt 10000){throw 'Embedded archive validation failed.'}; if(Test-Path $stage){Remove-Item $stage -Recurse -Force}; New-Item -ItemType Directory -Force -Path $stage | Out-Null; Expand-Archive -LiteralPath $zip -DestinationPath $stage -Force; $src=Join-Path $stage 'data_removal_tracker'; if(!(Test-Path (Join-Path $src 'main.py'))){throw 'Archive does not contain the expected application entry point.'}; if(Test-Path $app){ if(Test-Path (Join-Path $app 'data')){Copy-Item (Join-Path $app 'data') (Join-Path $src 'data') -Recurse -Force}; if(Test-Path (Join-Path $app 'data_removal_tracker.db')){Copy-Item (Join-Path $app 'data_removal_tracker.db') $src -Force}; Move-Item $app $backup -Force }; Move-Item $src $app -Force; Remove-Item $stage -Recurse -Force; Add-Content -LiteralPath $env:DTR_LOG -Value ('['+(Get-Date)+'] Embedded application installed. Backup: '+$backup); Write-Host 'Application files installed from embedded archive.' -ForegroundColor Green; Write-Host ('Backup: '+$backup);"
 if errorlevel 1 (
   echo.
   echo   [ERROR] Installation or repair failed. See the launcher log.
@@ -124,28 +177,8 @@ if errorlevel 1 (
 
 exit /b 0
 
-  )
-  set "PYTHON=python"
-)
-if not exist "%DTR_VENV%\Scripts\python.exe" (
-  echo   Creating isolated Python environment...
-  %PYTHON% -m venv "%DTR_VENV%"
-  if errorlevel 1 exit /b 1
-)
-echo   Installing / verifying Python dependencies...
-"%DTR_VENV%\Scripts\python.exe" -m pip install --disable-pip-version-check -r "%DTR_APP%\requirements.txt"
-if errorlevel 1 (
-  echo   [ERROR] Dependency installation failed.
-  exit /b 1
-)
-echo   Installing Playwright Chromium if needed...
-"%DTR_VENV%\Scripts\python.exe" -m playwright install chromium
-if errorlevel 1 (
-  echo   [WARNING] Chromium installation did not complete. Browser automation may not work.
-)
-exit /b 0
 
-
+:LAUNCH
 :LAUNCH
 cls
 echo.
@@ -169,25 +202,32 @@ if not exist "%DTR_VENV%\Scripts\python.exe" (
     )
 )
 
-echo   Starting local application server...
+echo   Checking whether the dashboard is already running...
 
-start "Data Removal Tracker Server" /D "%DTR_APP%" "%DTR_VENV%\Scripts\python.exe" "%DTR_APP%\main.py"
+powershell -NoProfile -Command "$client = New-Object Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', %DTR_PORT%); exit 0 } catch { exit 1 } finally { $client.Dispose() }"
 
-echo   Waiting for the dashboard to become available...
+if errorlevel 1 (
+    echo   Starting local application server...
+    start "Data Removal Tracker Server" /D "%DTR_APP%" "%DTR_VENV%\Scripts\python.exe" "%DTR_APP%\main.py"
+) else (
+    echo   An application is already responding on port %DTR_PORT%.
+)
 
-powershell -NoProfile -Command "$deadline=(Get-Date).AddSeconds(30); do { if (Test-NetConnection -ComputerName 127.0.0.1 -Port 8765 -InformationLevel Quiet -WarningAction SilentlyContinue) { exit 0 }; Start-Sleep -Milliseconds 500 } while ((Get-Date) -lt $deadline); exit 1"
+echo   Waiting for the dashboard...
+
+powershell -NoProfile -Command "$deadline = (Get-Date).AddSeconds(30); do { $client = New-Object Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', %DTR_PORT%); $client.Dispose(); exit 0 } catch { $client.Dispose(); Start-Sleep -Milliseconds 500 } } while ((Get-Date) -lt $deadline); exit 1"
 
 if errorlevel 1 (
     echo.
     echo   [ERROR] The dashboard did not become available within 30 seconds.
-    echo   Check the server window and launcher log.
+    echo   Check the server window for the actual error.
     pause
     goto MENU
 )
 
 echo.
 echo   [SUCCESS] Dashboard is responding.
-start "" "http://127.0.0.1:8765"
+start "" "http://127.0.0.1:%DTR_PORT%"
 
 echo.
 echo   The application is running in its separate server window.
