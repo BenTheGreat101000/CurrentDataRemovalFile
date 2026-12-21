@@ -137,15 +137,41 @@ goto MENU
 cls
 echo.
 echo   [ SELF-TESTS ]
+
 if not exist "%DTR_APP%\scripts\self_test_adapters.py" (
-  echo   Application is not installed. Run INSTALL / REPAIR first.
-  pause
-  goto MENU
+    echo   Application is not installed or the self-test file is missing.
+    echo   Run INSTALL / REPAIR first.
+    pause
+    goto MENU
 )
-if not exist "%DTR_VENV%\Scripts\python.exe" call :SETUPPY
+
+if not exist "%DTR_VENV%\Scripts\python.exe" (
+    echo   Python environment is missing. Preparing it now...
+    call :SETUPPY
+
+    if errorlevel 1 (
+        echo.
+        echo   [ERROR] Python setup failed. Self-tests cannot run.
+        pause
+        goto MENU
+    )
+)
+
 pushd "%DTR_APP%"
+
 "%DTR_VENV%\Scripts\python.exe" scripts\self_test_adapters.py
+set "TEST_RC=%ERRORLEVEL%"
+
 popd
+
+if not "%TEST_RC%"=="0" (
+    echo.
+    echo   [ERROR] Self-tests failed with exit code %TEST_RC%.
+) else (
+    echo.
+    echo   [SUCCESS] Self-tests completed successfully.
+)
+
 pause
 goto MENU
 
