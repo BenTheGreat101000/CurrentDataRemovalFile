@@ -63,6 +63,7 @@ The launcher attempts to locate Python using the Windows `py -3` command first, 
 
 A working internet connection may be required to install Python dependencies and the Playwright Chromium browser.
 
+
 ## Installation
 
 1. Open the `versions/` directory.
@@ -77,35 +78,37 @@ The launcher installs the application under:
 
 ```text
 %LOCALAPPDATA%\DataRemovalTracker\
-## Launcher Menu
+```
 
-| Option | Function |
-|---|---|
-| 1 | Launch Application |
-| 2 | Install / Repair |
-| 3 | Run Self-Tests |
-| 4 | Open App Folder |
-| 5 | Open Data Folder |
-| 6 | View Launcher Log |
-| 7 | Back Up Local Data |
-| 8 | Exit |
+The main application directory is:
+
+```text
+%LOCALAPPDATA%\DataRemovalTracker\app\
+```
+
+The Python virtual environment is maintained at:
+
+```text
+%LOCALAPPDATA%\DataRemovalTracker\.venv\
+```
+
 
 ## Data and Backups
 
-The launcher provides a dedicated option for creating dated backups of the application's local data directory.
+The launcher provides a dedicated option for creating dated backups of the application's local data.
 
-Backups are stored within the installation directory using timestamped folder names.
-
-Example:
+Backups are stored in:
 
 ```text
 %USERPROFILE%\Documents\DataRemovalTracker-Backups\
-    data-backup-YYYYMMDD-HHMMSS\
 ```
+
+Each backup uses a timestamped folder name.
 
 The repair process also attempts to preserve existing application data and create a backup of the previous application installation.
 
 Users should maintain independent backups of important information.
+
 
 ## Privacy and Data Handling
 
@@ -119,12 +122,12 @@ Users should review the application's actual behavior, applicable provider priva
 
 The existence of a local dashboard does not establish that every application operation is entirely offline.
 
-## Repository Structure
 
-```text
 CurrentDataRemovalFile/
 │
-├── DataRemovalTracker-SelfContained.bat
+├── versions/
+│   ├── V1.0 DataRemovalTracker-SelfContained.bat
+│   └── v2.0 DataRemovalTracker-SelfContained.bat
 │
 ├── LICENSE
 ├── LICENSE-SUMMARY.md
@@ -140,6 +143,8 @@ CurrentDataRemovalFile/
 ├── .markdownlint-cli2.jsonc
 │
 └── .github/
+    ├── CODEOWNERS
+    ├── FUNDING.yml
     ├── dependabot.yml
     ├── PULL_REQUEST_TEMPLATE.md
     │
@@ -151,12 +156,11 @@ CurrentDataRemovalFile/
     │
     └── workflows/
         ├── tests.yml
+        ├── codeql.yml
         ├── release.yml
         ├── link-check.yml
         └── markdown-lint.yml
-```
 
-The Windows batch file is the main self-contained application launcher. The documentation explains the project, its architecture, support process, security reporting, and contribution guidelines. GitHub workflows automate repository checks and release preparation.
 
 ## Troubleshooting
 
