@@ -70,7 +70,7 @@ A working internet connection may be required to install Python dependencies and
 
 ## Installation
 
-1. Download `DataRemovalTracker-SelfContained.bat` from this repository.
+1. Download the newest version of `DataRemovalTracker-SelfContained.bat` from this repository.
 2. Save it somewhere accessible on your Windows computer.
 3. Run the BAT file.
 4. Select **INSTALL / REPAIR** from the menu.
