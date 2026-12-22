@@ -5,7 +5,7 @@
 [![Documentation Links](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/actions/workflows/link-check.yml/badge.svg?branch=main)](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/actions/workflows/link-check.yml)
 [![CodeQL](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/actions/workflows/codeql.yml)
 
-## Data Removal Tracker â€” Private Local Control Center
+## Data Removal Tracker - Private Local Control Center
 
 CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. The current primary distribution is V4.
 
@@ -13,7 +13,7 @@ The launcher contains an embedded application archive. Installation extracts the
 
 ## Current version
 
-### V4.0 â€” Current primary launcher
+### V4.0 - Current primary launcher
 `versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
 V1, V2, and V3 remain in the repository as historical launchers. They are not the recommended current version.
@@ -59,11 +59,11 @@ V4 prefers a verified Python 3.12 installation, then Python 3.13. It validates t
 
 | Item | Default location |
 | --- | --- |
-| Application | `%LOCALAPPDATA%\DataRemovalTracker\app\` |
-| Virtual environment | `%LOCALAPPDATA%\DataRemovalTracker\.venv\` |
-| Application data | `%LOCALAPPDATA%\DataRemovalTracker\app\data\` |
-| Launcher log | `%LOCALAPPDATA%\DataRemovalTracker\launcher.log` |
-| Backups | `%USERPROFILE%\Documents\DataRemovalTracker-Backups\` |
+| Application | `%LOCALAPPDATA%\\DataRemovalTracker\\app\\` |
+| Virtual environment | `%LOCALAPPDATA%\\DataRemovalTracker\\.venv\\` |
+| Application data | `%LOCALAPPDATA%\\DataRemovalTracker\\app\\data\\` |
+| Launcher log | `%LOCALAPPDATA%\\DataRemovalTracker\\launcher.log` |
+| Backups | `%USERPROFILE%\\Documents\\DataRemovalTracker-Backups\\` |
 
 The dashboard address is `http://127.0.0.1:8765`. A loopback address limits the dashboard listener to the local machine; it does not prove that all application operations avoid external services.
 
@@ -87,12 +87,14 @@ CurrentDataRemovalFile/
 |   |   `-- tests.yml
 |   |-- CODEOWNERS
 |   |-- FUNDING.yml
+|   |-- dependabot.yml
 |   `-- PULL_REQUEST_TEMPLATE.md
 |-- versions/
 |   |-- V1.0 DataRemovalTracker-SelfContained.bat
 |   |-- v2.0 DataRemovalTracker-SelfContained.bat
 |   |-- V3.0 DataRemovalTracker-SelfContained.bat
 |   `-- V4.0 DataRemovalTracker-SelfContained.bat
+|-- .editorconfig
 |-- .gitattributes
 |-- .gitignore
 |-- .markdownlint-cli2.jsonc
@@ -143,7 +145,7 @@ Read [RELEASING.md](RELEASING.md) before creating a release. Never create a rele
 | [Changelog](CHANGELOG.md) | Recorded changes by version |
 | [Roadmap](ROADMAP.md) | Planned work, clearly separated from shipped features |
 | [Contributing](CONTRIBUTING.md) | Contribution and validation guidance |
-| [Security](SECURITY.md) | Vulnerability reporting and security boundaries |
+| [Security](SECURITY.md) | Security policy and vulnerability reporting |
 | [Support](SUPPORT.md) | Help and issue-reporting guidance |
 | [Releasing](RELEASING.md) | Release workflow |
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community standards |
