@@ -39,4 +39,7 @@ jobs:
             ROADMAP.md
             RELEASING.md
             LICENSE-SUMMARY.md
+            FILE-INDEX.md
+            TROUBLESHOOTING.md
+            versions/README.md
           fail: true

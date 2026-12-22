@@ -10,17 +10,25 @@ This page lists the repository files and explains their purpose. It is an invent
 | `.github/ISSUE_TEMPLATE/` | Structured bug, feature, and question forms |
 | `.github/workflows/` | Automated validation, linting, link checking, CodeQL, and release packaging |
 | `versions/` | Self-contained Windows launcher versions |
+| `scripts/` | Repository-side helper scripts (not the embedded application) |
 
 ## Launcher distributions
 
 | File | Status | Description |
 | --- | --- | --- |
+| `versions/README.md` | Docs | Index of launcher versions and handling rules |
 | `versions/V4.0 DataRemovalTracker-SelfContained.bat` | Current | Primary self-contained Windows launcher |
 | `versions/V3.0 DataRemovalTracker-SelfContained.bat` | Historical | Earlier self-contained launcher |
 | `versions/v2.0 DataRemovalTracker-SelfContained.bat` | Historical | Earlier self-contained launcher |
 | `versions/V1.0 DataRemovalTracker-SelfContained.bat` | Historical | Initial self-contained launcher |
 
 The launchers contain embedded application payloads. Their contents are not expanded into a separate source tree in this repository. Do not edit embedded payload lines by hand; regenerate and validate the complete launcher when changing its bundled application.
+
+## Repository scripts
+
+| File | Purpose |
+| --- | --- |
+| `scripts/Validate-Repository.ps1` | Offline local checks for required files, V4 metadata, and encoding. Does not execute launchers. |
 
 ## GitHub configuration
 

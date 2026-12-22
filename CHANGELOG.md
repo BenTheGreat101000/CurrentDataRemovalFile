@@ -5,14 +5,18 @@ All notable project changes are recorded here. Repository documentation changes 
 ## [Unreleased]
 
 ### Added
-- A complete repository file index.
-- A dedicated troubleshooting guide.
-- Clearer repository navigation and documentation cross-links.
+- `versions/README.md` launcher index and handling rules (does not modify any `.bat` file).
+- `scripts/Validate-Repository.ps1` offline local validation helper.
+- `.editorconfig` for consistent line endings across editors.
+
+### Fixed
+- Documentation encoding (mojibake dashes) in architecture and related Markdown.
+- README local path table escaping.
+- FILE-INDEX and CI required-file lists aligned with actual repository contents.
 
 ### Changed
-- Reorganized the README around installation, requirements, repository contents, validation, and support.
-- Clarified the boundary between repository documentation and the embedded application payload.
-- Expanded architecture and contribution guidance.
+- Expanded link-check coverage for FILE-INDEX and TROUBLESHOOTING.
+- Clarified BAT preservation rules in architecture and file index.
 
 ## [4.0.0] - 2026-12-21
 

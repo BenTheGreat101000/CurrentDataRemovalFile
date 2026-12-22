@@ -12,15 +12,17 @@ This document records possible project priorities. It is a planning document, no
 - [x] GitHub Actions CodeQL analysis.
 - [x] Automated release packaging and checksums.
 - [x] Repository file index and troubleshooting guide.
+- [x] `.editorconfig` and launcher folder documentation.
+- [x] Offline `scripts/Validate-Repository.ps1` helper.
 
 ## Maintenance priorities
 
 - [ ] Continue improving Windows launcher reliability.
 - [ ] Expand repeatable tests for installation and repair behavior.
 - [ ] Improve backup verification and recovery documentation.
-- [ ] Keep dependency and GitHub Actions versions maintained.
-- [ ] Keep release notes and documentation synchronized.
-- [ ] Review accessibility and usability improvements.
+- [x] Keep dependency and GitHub Actions versions maintained (Dependabot weekly).
+- [x] Keep release notes and documentation synchronized.
+- [ ] Review accessibility and usability improvements inside the embedded V4 app (requires a new launcher build).
 
 ## Longer-term candidates
 

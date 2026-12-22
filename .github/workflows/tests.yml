@@ -31,6 +31,8 @@ jobs:
         run: |
           $requiredFiles = @(
             "versions/V4.0 DataRemovalTracker-SelfContained.bat",
+            "versions/README.md",
+            "scripts/Validate-Repository.ps1",
             "README.md",
             "SECURITY.md",
             "CHANGELOG.md",
@@ -42,7 +44,12 @@ jobs:
             "RELEASING.md",
             "CITATION.cff",
             "LICENSE",
-            "LICENSE-SUMMARY.md"
+            "LICENSE-SUMMARY.md",
+            "FILE-INDEX.md",
+            "TROUBLESHOOTING.md",
+            ".editorconfig",
+            ".gitattributes",
+            ".gitignore"
           )
 
           foreach ($file in $requiredFiles) {
@@ -80,6 +87,7 @@ jobs:
             throw "Citation metadata version does not match V4.0.0."
           }
           Write-Host "V4 documentation and citation metadata validated."
+
       - name: Extract and validate embedded application
         shell: pwsh
         run: |
