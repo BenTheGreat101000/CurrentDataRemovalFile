@@ -20,12 +20,13 @@ All notable project changes are recorded here. Repository documentation changes 
 - LICENSE-SUMMARY punctuation and control-language clarity.
 
 ### Changed
-- Expanded link-check coverage for FILE-INDEX, TROUBLESHOOTING, and versions README.
+- Expanded link-check coverage for FILE-INDEX, TROUBLESHOOTING, versions README, and scripts README.
 - Clarified BAT preservation rules across architecture, contributing, PR template, and file index.
 - Expanded TROUBLESHOOTING with antivirus guidance and maintainer validation notes.
 - Strengthened local validation script (workflow files, encoding scan, BAT inventory, B64 markers).
 - Architecture documentation now describes validation layers and trust boundaries in table form.
 - CITATION.cff includes release date, license reference, and keywords.
+- GitHub Actions dependencies updated via Dependabot PR #6: `actions/checkout@v7`, `actions/setup-python@v7`, `actions/upload-artifact@v7` (CI green on the PR before merge).
 
 ## [4.0.0] - 2026-12-21
 
