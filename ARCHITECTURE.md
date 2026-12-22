@@ -8,9 +8,9 @@ CurrentDataRemovalFile distributes the Data Removal Tracker application through 
 
 The repository is organized into three main areas:
 
-1. `versions/` â€” launcher distributions, each containing its embedded application archive.
-2. `.github/` â€” issue templates, contribution templates, and automated workflows.
-3. Root documentation and policy files â€” installation guidance, architecture, security, release instructions, and project metadata.
+1. `versions/` - launcher distributions, each containing its embedded application archive.
+2. `.github/` - issue templates, contribution templates, and automated workflows.
+3. Root documentation and policy files - installation guidance, architecture, security, release instructions, and project metadata.
 
 See [FILE-INDEX.md](FILE-INDEX.md) for the complete file-by-file inventory.
 
@@ -68,3 +68,4 @@ The launcher validates the local Python environment, prefers Python 3.12 and the
 - Keep documentation consistent with verified implementation.
 - Treat local data and backups as potentially sensitive.
 - Never describe an automated check as a complete substitute for Windows runtime testing.
+- Never modify historical or current `.bat` launcher files unless intentionally publishing a new launcher version.
