@@ -11,7 +11,7 @@ This folder holds self-contained Windows launchers for Data Removal Tracker.
 
 ## Rules
 
-- Prefer **V4.0** for new installs and support discussions.
+- Prefer **THE NEWEST VERSION** for new installs and support discussions.
 - Do not edit, rename, or regenerate historical `.bat` files unless publishing an intentional new launcher build.
 - Each launcher embeds a Base64-encoded ZIP of the application.
 - Do not hand-edit `::B64:` payload lines.
