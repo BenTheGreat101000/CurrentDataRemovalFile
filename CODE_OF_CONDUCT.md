@@ -6,7 +6,13 @@ CurrentDataRemovalFile aims to maintain a constructive, respectful, and privacy-
 
 ## Expected behavior
 
-Participants are expected to communicate respectfully, provide constructive technical feedback, respect different experience levels, protect personal information, and focus discussions on the project and its technical merits.
+Participants are expected to:
+
+- Communicate respectfully
+- Provide constructive technical feedback
+- Respect different experience levels
+- Protect personal information
+- Focus discussions on the project and its technical merits
 
 ## Unacceptable behavior
 
@@ -19,6 +25,8 @@ This policy applies to project issues, pull requests, discussions, and other spa
 ## Reporting and enforcement
 
 Report conduct concerns privately to the repository maintainer through an appropriate GitHub contact method. Reports will be reviewed reasonably and handled according to their circumstances.
+
+Security vulnerabilities are not conduct reports. Use [SECURITY.md](SECURITY.md) and the repository security advisory process for vulnerability reports.
 
 ## Privacy
 

@@ -3,8 +3,15 @@ message: "If you use this software, please cite it using this metadata."
 title: "CurrentDataRemovalFile"
 type: software
 version: 4.0.0
+date-released: "2026-12-21"
 authors:
   - name: "BenTheGreat101000"
 repository-code: "https://github.com/BenTheGreat101000/CurrentDataRemovalFile"
 url: "https://github.com/BenTheGreat101000/CurrentDataRemovalFile"
+license: "LicenseRef-CurrentDataRemovalFile-Open-Use"
 abstract: "A self-contained Windows launcher and application distribution for the Data Removal Tracker local control center."
+keywords:
+  - data-removal
+  - privacy
+  - windows
+  - launcher

@@ -4,6 +4,25 @@ title: "[QUESTION] "
 labels:
   - question
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [README.md](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/blob/main/README.md) and [TROUBLESHOOTING.md](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/blob/main/TROUBLESHOOTING.md) first.
+
+        Do not include passwords, tokens, or private personal information.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Installation / launcher
+        - Dashboard
+        - Documentation
+        - Releases / checksums
+        - Contributing
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: question
     attributes:
@@ -15,6 +34,6 @@ body:
     id: context
     attributes:
       label: Additional context
-      description: Include relevant details.
+      description: Include relevant details such as Windows version or launcher version when helpful.
     validations:
       required: false

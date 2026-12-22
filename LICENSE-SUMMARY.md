@@ -1,10 +1,10 @@
 # License Summary
 
-The following license is an incomplete version that does not include everything. For the full license, see [LICENSE](LICENSE).
+The following is a short informational overview. For the full license, see [LICENSE](LICENSE). If this summary and the full license differ, the full license controls.
 
-## CurrentDataRemovalFile — Open Use License
+## CurrentDataRemovalFile - Open Use License
 
-Copyright © 2026 BenTheGreat101000. All Rights Reserved Except as Licensed Below.
+Copyright (c) 2026 BenTheGreat101000. All Rights Reserved Except as Licensed Below.
 
 ## 1. Permission to Use
 

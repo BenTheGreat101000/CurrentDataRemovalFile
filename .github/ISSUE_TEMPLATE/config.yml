@@ -3,3 +3,9 @@ contact_links:
   - name: Security vulnerability reporting
     url: https://github.com/BenTheGreat101000/CurrentDataRemovalFile/security
     about: Report security vulnerabilities privately when private reporting is available.
+  - name: Troubleshooting guide
+    url: https://github.com/BenTheGreat101000/CurrentDataRemovalFile/blob/main/TROUBLESHOOTING.md
+    about: Common installation, dashboard, Python, and automation checks before opening an issue.
+  - name: Support guidance
+    url: https://github.com/BenTheGreat101000/CurrentDataRemovalFile/blob/main/SUPPORT.md
+    about: How to request help without sharing private data.
