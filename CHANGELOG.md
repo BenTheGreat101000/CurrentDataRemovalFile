@@ -27,6 +27,9 @@ All notable project changes are recorded here. Repository documentation changes 
 - Architecture documentation now describes validation layers and trust boundaries in table form.
 - CITATION.cff includes release date, license reference, and keywords.
 - GitHub Actions dependencies updated via Dependabot PR #6: `actions/checkout@v7`, `actions/setup-python@v7`, `actions/upload-artifact@v7` (CI green on the PR before merge).
+- Release packaging now runs with read-only repository permissions; only the tagged-release publication job receives `contents: write`.
+- Pull requests validate release packaging without publishing; manual runs create an artifact, while only a pushed semantic-version tag publishes an official Release.
+- Duplicate embedded-archive verification was consolidated, and release tag data is passed through environment variables rather than interpolated into shell source.
 
 ## [4.0.0] - 2026-12-21
 

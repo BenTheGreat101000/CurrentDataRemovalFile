@@ -4,147 +4,187 @@ on:
   push:
     tags:
       - "v*"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Build and Publish Release
+  package:
+    name: Validate and package V4 launcher
     runs-on: windows-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
 
     steps:
-      - name: Checkout Repository
+      - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Verify V4 Launcher and Embedded Application
+      - name: Validate V4 launcher and embedded application
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           $launcher = "versions/V4.0 DataRemovalTracker-SelfContained.bat"
-          if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
+          if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
             throw "Required V4 launcher was not found."
           }
+
           $lines = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $launcher).Path)
           $payload = @(
             foreach ($line in $lines) {
-              if ($line.StartsWith("::B64:", [StringComparison]::Ordinal)) { $line.Substring(6) }
+              if ($line.StartsWith("::B64:", [StringComparison]::Ordinal)) {
+                $line.Substring(6)
+              }
             }
           )
-          if ($payload.Count -eq 0) { throw "No embedded archive data was found." }
-          try { $bytes = [Convert]::FromBase64String(($payload -join "")) }
-          catch { throw "Embedded archive contains invalid Base64 data." }
+          if ($payload.Count -eq 0) {
+            throw "No embedded archive data was found."
+          }
+
+          try {
+            $bytes = [Convert]::FromBase64String(($payload -join ""))
+          }
+          catch {
+            throw "Embedded archive contains invalid Base64 data."
+          }
           if ($bytes.Length -lt 10000 -or $bytes[0] -ne 0x50 -or $bytes[1] -ne 0x4B) {
             throw "Embedded archive failed ZIP signature validation."
           }
-          $zip = Join-Path $env:RUNNER_TEMP "dtr-release-validation.zip"
+
+          $zip = Join-Path $env:RUNNER_TEMP "dtr-v4-release-validation.zip"
           [IO.File]::WriteAllBytes($zip, $bytes)
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $archive = [IO.Compression.ZipFile]::OpenRead($zip)
           try {
             $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
-            foreach ($required in @(
+            $requiredFiles = @(
               "data_removal_tracker/main.py",
               "data_removal_tracker/requirements.txt",
               "data_removal_tracker/backend/api.py",
               "data_removal_tracker/backend/db/models.py",
               "data_removal_tracker/scripts/self_test_adapters.py"
-            )) {
-              if ($required -notin $entries) { throw "Embedded application is missing: $required" }
-            }
-          }
-          finally { $archive.Dispose() }
-          Write-Host "V4 launcher and embedded application validated."
-
-      - name: Embedded Application and UX Verification
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $launcher = "versions/V4.0 DataRemovalTracker-SelfContained.bat"
-          $lines = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $launcher).Path)
-          $payload = @(
-            foreach ($line in $lines) {
-              if ($line.StartsWith("::B64:", [StringComparison]::Ordinal)) { $line.Substring(6) }
-            }
-          )
-          if ($payload.Count -eq 0) { throw "V4 embedded application archive is missing." }
-          try { $bytes = [Convert]::FromBase64String(($payload -join "")) }
-          catch { throw "V4 embedded archive is invalid Base64." }
-          if ($bytes.Length -lt 10000 -or $bytes[0] -ne 0x50 -or $bytes[1] -ne 0x4B) { throw "V4 embedded ZIP signature is invalid." }
-          $zip = Join-Path $env:RUNNER_TEMP "dtr-v4-release-check.zip"
-          [IO.File]::WriteAllBytes($zip, $bytes)
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $archive = [IO.Compression.ZipFile]::OpenRead($zip)
-          try {
-            $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
-            foreach ($required in @("data_removal_tracker/main.py", "data_removal_tracker/requirements.txt", "data_removal_tracker/backend/api.py", "data_removal_tracker/backend/db/models.py", "data_removal_tracker/scripts/self_test_adapters.py")) {
+            )
+            foreach ($required in $requiredFiles) {
               if ($required -notin $entries) {
-                $sample = ($entries | Select-Object -First 20) -join ", "
-                throw "V4 archive is missing $required. First archive entries: $sample"
+                throw "Embedded application is missing: $required"
               }
             }
+
             $uxFound = $false
-            foreach ($entry in $archive.Entries | Where-Object { $_.FullName -match '\.(html|htm|jinja|jinja2|j2)$' }) {
+            foreach ($entry in $archive.Entries) {
+              if ([IO.Path]::GetExtension($entry.FullName) -notin @(".html", ".htm", ".jinja", ".jinja2", ".j2")) {
+                continue
+              }
               $reader = [IO.StreamReader]::new($entry.Open())
-              try { if ($reader.ReadToEnd().Contains("dtr-v4-ux")) { $uxFound = $true; break } }
-              finally { $reader.Dispose() }
+              try {
+                if ($reader.ReadToEnd().Contains("dtr-v4-ux")) {
+                  $uxFound = $true
+                  break
+                }
+              }
+              finally {
+                $reader.Dispose()
+              }
             }
-            if (-not $uxFound) { throw "V4 dashboard UX enhancement is missing." }
+            if (-not $uxFound) {
+              throw "V4 dashboard UX marker was not found in the embedded application."
+            }
           }
-          finally { $archive.Dispose() }
-          Write-Host "V4 embedded application and dashboard UX verified."
-      - name: Prepare Release Package
+          finally {
+            $archive.Dispose()
+          }
+          Write-Host "V4 launcher, required application files, and UX marker validated."
+
+      - name: Prepare release package and checksums
+        id: package
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $version = if ("${{ github.ref_type }}" -eq "tag") {
-            "${{ github.ref_name }}"
-          } else {
-            "manual-${{ github.run_number }}"
+          if ($env:GITHUB_EVENT_NAME -eq "push" -and $env:GITHUB_REF_TYPE -eq "tag") {
+            $version = $env:GITHUB_REF_NAME
+            if ($version -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$') {
+              throw "Release tags must use semantic version format, for example v4.0.0."
+            }
           }
+          else {
+            $version = "manual-$env:GITHUB_RUN_NUMBER"
+          }
+
           $package = "CurrentDataRemovalFile-$version"
           $launcher = "versions/V4.0 DataRemovalTracker-SelfContained.bat"
-          $releaseLauncher = "release/DataRemovalTracker-SelfContained.bat"
-          New-Item -ItemType Directory -Force -Path "release" | Out-Null
+          $releaseDirectory = "release"
+          $releaseLauncher = Join-Path $releaseDirectory "DataRemovalTracker-SelfContained.bat"
+          New-Item -ItemType Directory -Force -Path $releaseDirectory | Out-Null
           Copy-Item -LiteralPath $launcher -Destination $releaseLauncher -Force
-          Compress-Archive -LiteralPath $releaseLauncher -DestinationPath "$package.zip" -CompressionLevel Optimal -Force
-          $zipHash = (Get-FileHash "$package.zip" -Algorithm SHA256).Hash
-          $batHash = (Get-FileHash $releaseLauncher -Algorithm SHA256).Hash
+          $zipPath = "$package.zip"
+          Compress-Archive -LiteralPath $releaseLauncher -DestinationPath $zipPath -CompressionLevel Optimal -Force
+
+          $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash
+          $batHash = (Get-FileHash -LiteralPath $releaseLauncher -Algorithm SHA256).Hash
           @(
             "$zipHash  $package.zip"
             "$batHash  DataRemovalTracker-SelfContained.bat"
-          ) | Set-Content -Path "SHA256SUMS.txt" -Encoding ascii
-          Write-Host "Release package prepared: $package.zip"
+          ) | Set-Content -LiteralPath "SHA256SUMS.txt" -Encoding ascii
 
-      - name: Upload Manual Release Artifact
-        if: github.ref_type != 'tag'
+          "package_file=$zipPath" >> $env:GITHUB_OUTPUT
+          "package_name=$package" >> $env:GITHUB_OUTPUT
+          Write-Host "Prepared $zipPath and SHA256SUMS.txt"
+
+      - name: Upload package artifact
         uses: actions/upload-artifact@v7
         with:
-          name: CurrentDataRemovalFile-manual-${{ github.run_number }}
+          name: current-data-removal-file-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            CurrentDataRemovalFile-manual-${{ github.run_number }}.zip
+            ${{ steps.package.outputs.package_file }}
             SHA256SUMS.txt
             release/DataRemovalTracker-SelfContained.bat
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish tagged GitHub Release
+    needs: package
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download validated package artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: current-data-removal-file-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-assets
 
       - name: Publish GitHub Release
-        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: pwsh
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
         run: |
-          $ErrorActionPreference = "Stop"
-          $version = "${{ github.ref_name }}"
-          $package = "CurrentDataRemovalFile-$version"
-          gh release create $version `
-            "$package.zip" `
-            "release/DataRemovalTracker-SelfContained.bat" `
-            "SHA256SUMS.txt" `
-            --title "CurrentDataRemovalFile $version" `
+          set -euo pipefail
+          zip_asset="release-assets/CurrentDataRemovalFile-${RELEASE_TAG}.zip"
+          launcher_asset="release-assets/release/DataRemovalTracker-SelfContained.bat"
+          checksums_asset="release-assets/SHA256SUMS.txt"
+
+          for asset in "$zip_asset" "$launcher_asset" "$checksums_asset"; do
+            if [[ ! -f "$asset" ]]; then
+              echo "Required release asset is missing: $asset" >&2
+              exit 1
+            fi
+          done
+
+          gh release create "$RELEASE_TAG" \
+            "$zip_asset" \
+            "$launcher_asset" \
+            "$checksums_asset" \
+            --title "CurrentDataRemovalFile $RELEASE_TAG" \
             --generate-notes
-          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed." }

@@ -15,9 +15,16 @@ This guide describes the repository's GitHub Actions release process.
 
 The release workflow checks the V4 launcher, embedded application files, and dashboard UX marker before packaging.
 
+## Workflow behavior
+
+- Pull requests targeting `main` run package validation but cannot publish a release.
+- A manual workflow run creates a downloadable artifact and does not publish an official Release, even when the selected ref is a tag.
+- Only a pushed semantic-version tag such as `v4.0.0` runs the publication job.
+- The packaging job has read-only repository permissions. The separate publication job receives `contents: write` because GitHub requires that permission to create a Release.
+
 ## Official tagged release
 
-The release workflow runs automatically for tags matching `v*`.
+The release workflow runs automatically for tags matching `v*` that use semantic-version format.
 
 For a V4.0.0 release, review the exact commit, then create and push the tag:
 
