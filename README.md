@@ -59,11 +59,11 @@ V4 prefers a verified Python 3.12 installation, then Python 3.13. It validates t
 
 | Item | Default location |
 | --- | --- |
-| Application | `%LOCALAPPDATA%\\DataRemovalTracker\\app\\` |
-| Virtual environment | `%LOCALAPPDATA%\\DataRemovalTracker\\.venv\\` |
-| Application data | `%LOCALAPPDATA%\\DataRemovalTracker\\app\\data\\` |
-| Launcher log | `%LOCALAPPDATA%\\DataRemovalTracker\\launcher.log` |
-| Backups | `%USERPROFILE%\\Documents\\DataRemovalTracker-Backups\\` |
+| Application | `%LOCALAPPDATA%\DataRemovalTracker\app\` |
+| Virtual environment | `%LOCALAPPDATA%\DataRemovalTracker\.venv\` |
+| Application data | `%LOCALAPPDATA%\DataRemovalTracker\app\data\` |
+| Launcher log | `%LOCALAPPDATA%\DataRemovalTracker\launcher.log` |
+| Backups | `%USERPROFILE%\Documents\DataRemovalTracker-Backups\` |
 
 The dashboard address is `http://127.0.0.1:8765`. A loopback address limits the dashboard listener to the local machine; it does not prove that all application operations avoid external services.
 
@@ -90,10 +90,13 @@ CurrentDataRemovalFile/
 |   |-- dependabot.yml
 |   `-- PULL_REQUEST_TEMPLATE.md
 |-- versions/
+|   |-- README.md
 |   |-- V1.0 DataRemovalTracker-SelfContained.bat
 |   |-- v2.0 DataRemovalTracker-SelfContained.bat
 |   |-- V3.0 DataRemovalTracker-SelfContained.bat
 |   `-- V4.0 DataRemovalTracker-SelfContained.bat
+|-- scripts/
+|   `-- Validate-Repository.ps1
 |-- .editorconfig
 |-- .gitattributes
 |-- .gitignore
@@ -128,6 +131,12 @@ GitHub Actions currently checks:
 - GitHub Actions security analysis through CodeQL.
 
 A passing workflow means the checks in that workflow passed. It does not replace interactive testing on a real Windows computer.
+
+Local offline checks (no package install):
+
+```powershell
+.\scripts\Validate-Repository.ps1
+```
 
 ## Releases
 
