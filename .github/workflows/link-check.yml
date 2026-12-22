@@ -42,4 +42,5 @@ jobs:
             FILE-INDEX.md
             TROUBLESHOOTING.md
             versions/README.md
+            scripts/README.md
           fail: true
