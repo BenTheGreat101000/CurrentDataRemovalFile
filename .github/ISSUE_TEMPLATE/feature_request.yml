@@ -4,6 +4,24 @@ title: "[FEATURE] "
 labels:
   - enhancement
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas are welcome. Note that changes to the embedded application usually require a new launcher build, not a documentation-only PR.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation / repository
+        - Launcher install / repair / diagnostics
+        - Dashboard / UI
+        - Browser automation / opt-out flows
+        - Privacy / security
+        - Testing / CI
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
@@ -22,13 +40,13 @@ body:
     id: benefits
     attributes:
       label: Expected benefits
-      description: How would this improve the application?
+      description: How would this improve the project?
     validations:
       required: false
   - type: textarea
     id: compatibility
     attributes:
       label: Compatibility considerations
-      description: Mention any possible effects on existing functionality.
+      description: Mention any possible effects on existing functionality, data locations, or launcher versions.
     validations:
       required: false

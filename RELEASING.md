@@ -4,13 +4,14 @@ This guide describes the repository's GitHub Actions release process.
 
 ## Before a release
 
-1. Confirm the intended launcher exists under `versions/`.
-2. Confirm the embedded ZIP archive is valid.
+1. Confirm the intended launcher exists under `versions/` (for V4: `V4.0 DataRemovalTracker-SelfContained.bat`).
+2. Confirm the embedded ZIP archive is valid (CI extracts and tests it).
 3. Update `CHANGELOG.md`.
-4. Update documentation when behavior or requirements have changed.
+4. Update documentation when behavior or requirements have changed (`README.md`, `FILE-INDEX.md`, `ARCHITECTURE.md` as needed).
 5. Review changed files and confirm no private data is included.
 6. Push the intended commit to `main`.
 7. Confirm Repository Validation, Markdown Lint, Documentation Link Check, and CodeQL pass.
+8. Confirm no unintended changes to historical `.bat` files.
 
 The release workflow checks the V4 launcher, embedded application files, and dashboard UX marker before packaging.
 
@@ -51,3 +52,4 @@ The hashes must match exactly.
 - Do not overwrite historical launcher versions unintentionally.
 - Do not publish a release before CI checks have completed.
 - Do not describe untested runtime behavior as verified.
+- Do not hand-edit embedded Base64 payload lines inside a launcher.

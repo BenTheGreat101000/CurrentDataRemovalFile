@@ -8,7 +8,23 @@ body:
     attributes:
       value: |
         Report reproducible problems here.
+
+        Before opening an issue, check [TROUBLESHOOTING.md](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/blob/main/TROUBLESHOOTING.md).
+
         Do not include passwords, tokens, or private personal information.
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Launcher version
+      description: Prefer V4 for current support.
+      options:
+        - V4.0 (current)
+        - V3.0 (historical)
+        - V2.0 (historical)
+        - V1.0 (historical)
+        - Unknown / other
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
@@ -51,13 +67,14 @@ body:
   - type: input
     id: version
     attributes:
-      label: Application version
+      label: Other version details
+      description: Python version, menu option, or build notes if known.
     validations:
       required: false
   - type: textarea
     id: logs
     attributes:
       label: Relevant error messages
-      description: Remove personal information and secrets before posting.
+      description: Remove personal information and secrets before posting. Prefer the first meaningful error, not only the final traceback.
     validations:
       required: false
