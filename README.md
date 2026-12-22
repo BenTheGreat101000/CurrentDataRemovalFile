@@ -7,34 +7,35 @@
 
 ## Data Removal Tracker - Private Local Control Center
 
-CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. The current primary distribution is V4.
+CurrentDataRemovalFile distributes the Data Removal Tracker application through self-contained Windows batch launchers. The current primary distribution is **V4**.
 
 The launcher contains an embedded application archive. Installation extracts the bundled application locally; the repository itself is not used as an application download source during normal installation.
 
 ## Current version
 
 ### V4.0 - Current primary launcher
+
 `versions/V4.0 DataRemovalTracker-SelfContained.bat`
 
-V1, V2, and V3 remain in the repository as historical launchers. They are not the recommended current version.
+V1, V2, and V3 remain in the repository as historical launchers. They are not the recommended current version. See [versions/README.md](versions/README.md).
 
 ## What is included
 
-- A self-contained Windows launcher with an embedded application archive.
-- Install, repair, launch, diagnostics, self-test, backup, and maintenance options in V4.
-- A local dashboard served at `http://127.0.0.1:8765`.
-- An isolated Python virtual environment.
-- Launcher and application logs.
-- Local backup support.
-- Repository documentation, issue templates, and automated validation workflows.
-- Release packaging with SHA-256 checksums.
+- A self-contained Windows launcher with an embedded application archive
+- Install, repair, launch, diagnostics, self-test, backup, and maintenance options in V4
+- A local dashboard served at `http://127.0.0.1:8765`
+- An isolated Python virtual environment
+- Launcher and application logs
+- Local backup support
+- Repository documentation, issue templates, and automated validation workflows
+- Release packaging with SHA-256 checksums
 
 Feature descriptions refer to the V4 launcher and repository checks. They do not guarantee that every third-party service, integration, or application operation is offline.
 
 ## Installation
 
-1. Open the [versions directory](versions/).
-2. Download `V4.0 DataRemovalTracker-SelfContained.bat`.
+1. Open the [versions directory](versions/) **or** a published [Release](https://github.com/BenTheGreat101000/CurrentDataRemovalFile/releases).
+2. Download `V4.0 DataRemovalTracker-SelfContained.bat` (or the release BAT package).
 3. Save it on your Windows computer.
 4. Run the launcher.
 5. Choose **Install / Repair**.
@@ -42,6 +43,8 @@ Feature descriptions refer to the V4 launcher and repository checks. They do not
 7. Choose **Launch Dashboard**.
 
 Use the launcher's own menu labels if they differ slightly from the wording above.
+
+If something fails, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) before opening an issue.
 
 ## Requirements
 
@@ -96,6 +99,7 @@ CurrentDataRemovalFile/
 |   |-- V3.0 DataRemovalTracker-SelfContained.bat
 |   `-- V4.0 DataRemovalTracker-SelfContained.bat
 |-- scripts/
+|   |-- README.md
 |   `-- Validate-Repository.ps1
 |-- .editorconfig
 |-- .gitattributes
@@ -117,18 +121,18 @@ CurrentDataRemovalFile/
 `-- TROUBLESHOOTING.md
 ```
 
-For a description of every tracked project file, see [FILE-INDEX.md](FILE-INDEX.md). For common setup and runtime problems, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+For a description of every tracked project file, see [FILE-INDEX.md](FILE-INDEX.md).
 
 ## Automated checks
 
 GitHub Actions currently checks:
 
-- Required repository files and V4 documentation metadata.
-- The embedded ZIP archive and required application files.
-- Python source syntax.
-- Dependency installation and bundled adapter self-tests.
-- Markdown formatting and documentation links.
-- GitHub Actions security analysis through CodeQL.
+- Required repository files and V4 documentation metadata
+- The embedded ZIP archive and required application files
+- Python source syntax
+- Dependency installation and bundled adapter self-tests
+- Markdown formatting and documentation links
+- GitHub Actions security analysis through CodeQL
 
 A passing workflow means the checks in that workflow passed. It does not replace interactive testing on a real Windows computer.
 
@@ -170,7 +174,7 @@ The project is intended for adults aged 18 and older. The application may proces
 
 This project uses a custom license. [LICENSE](LICENSE) contains the full terms; [LICENSE-SUMMARY.md](LICENSE-SUMMARY.md) is an informational summary. The full license controls if the documents differ.
 
-**Repository:** `BenTheGreat101000/CurrentDataRemovalFile`
-**Platform:** Windows
-**Current launcher:** V4.0
+**Repository:** `BenTheGreat101000/CurrentDataRemovalFile`  
+**Platform:** Windows  
+**Current launcher:** V4.0  
 **Intended audience:** Adults aged 18 and older

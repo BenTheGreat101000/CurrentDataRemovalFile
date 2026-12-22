@@ -9,7 +9,7 @@ This page lists the repository files and explains their purpose. It is an invent
 | `.github/` | GitHub issue templates, contribution templates, ownership metadata, funding metadata, and workflows |
 | `.github/ISSUE_TEMPLATE/` | Structured bug, feature, and question forms |
 | `.github/workflows/` | Automated validation, linting, link checking, CodeQL, and release packaging |
-| `versions/` | Self-contained Windows launcher versions |
+| `versions/` | Self-contained Windows launcher versions and launcher index |
 | `scripts/` | Repository-side helper scripts (not the embedded application) |
 
 ## Launcher distributions
@@ -28,7 +28,8 @@ The launchers contain embedded application payloads. Their contents are not expa
 
 | File | Purpose |
 | --- | --- |
-| `scripts/Validate-Repository.ps1` | Offline local checks for required files, V4 metadata, and encoding. Does not execute launchers. |
+| `scripts/README.md` | Explains repository-side scripts and limits |
+| `scripts/Validate-Repository.ps1` | Offline local checks for required files, V4 metadata, encoding, and BAT inventory. Does not execute launchers. |
 
 ## GitHub configuration
 
@@ -57,7 +58,7 @@ The launchers contain embedded application payloads. Their contents are not expa
 | File | Purpose |
 | --- | --- |
 | `README.md` | Project overview, current launcher, requirements, installation, and navigation |
-| `ARCHITECTURE.md` | Distribution design, local runtime, and trust boundaries |
+| `ARCHITECTURE.md` | Distribution design, local runtime, validation layers, and trust boundaries |
 | `CHANGELOG.md` | Version history and notable changes |
 | `ROADMAP.md` | Planned work; unchecked items are not shipped features |
 | `TROUBLESHOOTING.md` | Practical setup and runtime checks |

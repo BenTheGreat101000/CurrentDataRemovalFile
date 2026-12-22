@@ -7,16 +7,25 @@ All notable project changes are recorded here. Repository documentation changes 
 ### Added
 - `versions/README.md` launcher index and handling rules (does not modify any `.bat` file).
 - `scripts/Validate-Repository.ps1` offline local validation helper.
+- `scripts/README.md` explaining repository-side scripts.
 - `.editorconfig` for consistent line endings across editors.
+- Supported-versions table in SECURITY.md.
+- Stronger issue templates (launcher dropdown, topic/area fields).
+- Issue chooser links to troubleshooting and support docs.
 
 ### Fixed
 - Documentation encoding (mojibake dashes) in architecture and related Markdown.
 - README local path table escaping.
 - FILE-INDEX and CI required-file lists aligned with actual repository contents.
+- LICENSE-SUMMARY punctuation and control-language clarity.
 
 ### Changed
-- Expanded link-check coverage for FILE-INDEX and TROUBLESHOOTING.
-- Clarified BAT preservation rules in architecture and file index.
+- Expanded link-check coverage for FILE-INDEX, TROUBLESHOOTING, and versions README.
+- Clarified BAT preservation rules across architecture, contributing, PR template, and file index.
+- Expanded TROUBLESHOOTING with antivirus guidance and maintainer validation notes.
+- Strengthened local validation script (workflow files, encoding scan, BAT inventory, B64 markers).
+- Architecture documentation now describes validation layers and trust boundaries in table form.
+- CITATION.cff includes release date, license reference, and keywords.
 
 ## [4.0.0] - 2026-12-21
 

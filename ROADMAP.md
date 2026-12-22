@@ -14,6 +14,8 @@ This document records possible project priorities. It is a planning document, no
 - [x] Repository file index and troubleshooting guide.
 - [x] `.editorconfig` and launcher folder documentation.
 - [x] Offline `scripts/Validate-Repository.ps1` helper.
+- [x] Strengthened issue/PR templates and security policy tables.
+- [x] Documentation encoding cleanup and path-table fixes.
 
 ## Maintenance priorities
 
@@ -23,6 +25,7 @@ This document records possible project priorities. It is a planning document, no
 - [x] Keep dependency and GitHub Actions versions maintained (Dependabot weekly).
 - [x] Keep release notes and documentation synchronized.
 - [ ] Review accessibility and usability improvements inside the embedded V4 app (requires a new launcher build).
+- [ ] Publish an official tagged release with SHA-256 sums when ready.
 
 ## Longer-term candidates
 

@@ -5,11 +5,14 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual environments
 .venv/
 venv/
 env/
+ENV/
 
 # Python packaging
 build/
@@ -27,16 +30,20 @@ logs/
 *.old
 *.swp
 *.swo
+*~
 ~$*
 
-# Local application data
+# Local application data (never commit)
+DataRemovalTracker/
 DataRemovalTracker/data/
 DataRemovalTracker/backups/
 DataRemovalTracker/logs/
+**/DataRemovalTracker-Backups/
 
-# Browser automation
+# Browser automation caches
 playwright/.cache/
 ms-playwright/
+.playwright/
 
 # Operating system files
 .DS_Store
@@ -46,6 +53,7 @@ desktop.ini
 # Editor files
 .vscode/
 .idea/
+*.code-workspace
 
 # Local environment configuration
 .env
@@ -56,11 +64,15 @@ desktop.ini
 *.zip.tmp
 *.part
 
-# Build output
+# Build / test output
 release-output/
 test-output/
+coverage/
 
-# Generated GitHub release artifacts
+# Generated GitHub release artifacts (local copies)
 /CurrentDataRemovalFile-*.zip
 /SHA256SUMS.txt
 /release/
+
+# Local maintenance logs
+RepoMaintenance/
