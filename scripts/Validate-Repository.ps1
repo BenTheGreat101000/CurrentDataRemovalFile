@@ -41,6 +41,7 @@ $required = @(
     'versions/V4.0 DataRemovalTracker-SelfContained.bat',
     'versions/README.md',
     'scripts/Validate-Repository.ps1',
+    'scripts/README.md',
     'README.md',
     'SECURITY.md',
     'CHANGELOG.md',
@@ -153,19 +154,12 @@ foreach ($bat in $bats) {
 
 $v4 = Join-Path $versionsDir 'V4.0 DataRemovalTracker-SelfContained.bat'
 if (Test-Path -LiteralPath $v4) {
-    $head = Get-Content -LiteralPath $v4 -TotalCount 40 -ErrorAction SilentlyContinue
     $hasB64 = $false
-    foreach ($line in $head) {
-        if ($line -like '::B64:*') { $hasB64 = $true; break }
-    }
-    # Payload is usually near the end; scan a sample from the end as well
-    if (-not $hasB64) {
-        $all = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $v4).Path)
-        foreach ($line in $all) {
-            if ($line.StartsWith('::B64:', [StringComparison]::Ordinal)) {
-                $hasB64 = $true
-                break
-            }
+    $all = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $v4).Path)
+    foreach ($line in $all) {
+        if ($line.StartsWith('::B64:', [StringComparison]::Ordinal)) {
+            $hasB64 = $true
+            break
         }
     }
     if ($hasB64) {
